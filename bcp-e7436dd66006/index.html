@@ -29,9 +29,10 @@
       --loop: 15s;
       --tel: 14s;
       --in: 14s;
+      --grow: 16s;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--white); color: var(--ink); }
+    html, body { margin: 0; background: var(--d4); color: var(--ink); }
     body {
       font-family: var(--sans);
       font-size: 16px;
@@ -39,125 +40,145 @@
       line-height: 1.4;
       -webkit-text-size-adjust: 100%;
     }
-    .wrap {
-      width: min(100%, 40rem);
-      margin: 0 auto;
-      padding: 20px var(--gutter) 64px;
-      padding-top: max(24px, env(safe-area-inset-top));
-      padding-bottom: max(72px, env(safe-area-inset-bottom));
+    .hero {
+      background: var(--d4);
+      color: var(--chalk);
+      padding: max(28px, env(safe-area-inset-top)) var(--gutter) 36px;
     }
+    .hero-inner { width: min(100%, 40rem); margin: 0 auto; }
     .kicker {
       display: inline-block;
-      border: var(--rule) solid var(--ink);
+      background: var(--a);
+      color: var(--white);
       font-size: 0.6875rem;
-      font-weight: 560;
-      letter-spacing: 0.04em;
-      padding: 4px 8px;
-      margin: 0 0 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      margin: 0 0 18px;
     }
     h1 {
-      font-size: clamp(2rem, 9vw, 2.85rem);
-      font-weight: 820;
-      letter-spacing: -0.03em;
-      line-height: 0.94;
-      margin: 0 0 14px;
+      font-size: clamp(2.6rem, 13vw, 4rem);
+      font-weight: 860;
+      letter-spacing: -0.05em;
+      line-height: 0.86;
+      margin: 0 0 18px;
+      color: var(--white);
     }
-    h2 {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      line-height: 1.3;
-      color: var(--steel-ink);
-      margin: 0 0 12px;
+    h1 em {
+      font-style: normal;
+      color: var(--a);
     }
-    p { margin: 0; }
     .goal {
-      font-size: 1.125rem;
+      font-size: 1.25rem;
       font-weight: 560;
-      letter-spacing: -0.02em;
-      line-height: 1.28;
-      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      margin: 0 0 10px;
+      color: var(--white);
     }
     .lede {
-      color: var(--steel-ink);
+      color: #c9d6cd;
       font-size: 0.9375rem;
-      margin-bottom: 32px;
+      margin: 0;
+      max-width: 28em;
     }
-    section { margin: 0 0 40px; }
-    .panel { border: var(--rule) solid var(--ink); background: var(--white); }
+    .page {
+      background: var(--white);
+      color: var(--ink);
+      padding: 36px var(--gutter) 64px;
+      padding-bottom: max(72px, env(safe-area-inset-bottom));
+    }
+    .wrap { width: min(100%, 40rem); margin: 0 auto; }
+    h2 {
+      font-size: clamp(1.55rem, 6.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+    .page > section:first-child h2 { margin-top: 0; }
+    p { margin: 0; }
+    section { margin: 0 0 48px; }
+    .panel { border: 2px solid var(--ink); background: var(--white); }
     .panel.dark { background: var(--d4); color: var(--chalk); border-color: var(--d4); }
     .panel-body { padding: 16px 14px 18px; }
     .captions {
       position: relative;
-      min-height: 2.7em;
+      min-height: 3.2em;
       margin-top: 14px;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      line-height: 1.35;
+      font-size: 1rem;
+      font-weight: 560;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
     }
-    .captions span {
+    .captions span, .captions .rest {
       position: absolute;
       inset: 0 auto auto 0;
       width: 100%;
       opacity: 0;
     }
-    .captions .rest { position: absolute; inset: 0 auto auto 0; width: 100%; opacity: 0; }
-    .flow-captions span:not(.rest) { animation: cap-flow var(--flow) linear infinite; }
-    .flow-captions span:nth-child(1) { animation-delay: 0s; }
-    .flow-captions span:nth-child(2) { animation-delay: calc(var(--flow) * 2 / 12); }
-    .flow-captions span:nth-child(3) { animation-delay: calc(var(--flow) * 4 / 12); }
-    .flow-captions span:nth-child(4) { animation-delay: calc(var(--flow) * 6 / 12); }
-    .flow-captions span:nth-child(5) { animation-delay: calc(var(--flow) * 8 / 12); }
-    .flow-captions span:nth-child(6) { animation-delay: calc(var(--flow) * 10 / 12); }
-    @keyframes cap-flow {
-      0%, 16.2% { opacity: 1; }
-      16.7%, 100% { opacity: 0; }
-    }
-    .climb-captions span:not(.rest) { animation: cap-climb var(--climb) linear infinite; }
-    .climb-captions span:nth-child(1) { animation-delay: 0s; }
+    .flow-captions span:not(.rest),
+    .climb-captions span:not(.rest),
+    .loop-captions span:not(.rest),
+    .tel-captions span:not(.rest),
+    .in-captions span:not(.rest),
+    .grow-captions span:not(.rest) { animation: cap-flow var(--flow) linear infinite; }
+    .climb-captions span:not(.rest) { animation-duration: var(--climb); }
+    .loop-captions span:not(.rest) { animation-duration: var(--loop); animation-name: cap-loop; }
+    .tel-captions span:not(.rest) { animation-duration: var(--tel); }
+    .in-captions span:not(.rest) { animation-duration: var(--in); }
+    .grow-captions span:not(.rest) { animation-duration: var(--grow); animation-name: cap-grow; }
+    .flow-captions span:nth-child(1),
+    .climb-captions span:nth-child(1),
+    .loop-captions span:nth-child(1),
+    .tel-captions span:nth-child(1),
+    .in-captions span:nth-child(1),
+    .grow-captions span:nth-child(1) { animation-delay: 0s; }
+    .flow-captions span:nth-child(2),
+    .tel-captions span:nth-child(2),
+    .in-captions span:nth-child(2) { animation-delay: calc(var(--flow) * 2 / 12); }
+    .flow-captions span:nth-child(3),
+    .tel-captions span:nth-child(3),
+    .in-captions span:nth-child(3) { animation-delay: calc(var(--flow) * 4 / 12); }
+    .flow-captions span:nth-child(4),
+    .tel-captions span:nth-child(4),
+    .in-captions span:nth-child(4) { animation-delay: calc(var(--flow) * 6 / 12); }
+    .flow-captions span:nth-child(5),
+    .tel-captions span:nth-child(5),
+    .in-captions span:nth-child(5) { animation-delay: calc(var(--flow) * 8 / 12); }
+    .flow-captions span:nth-child(6),
+    .tel-captions span:nth-child(6),
+    .in-captions span:nth-child(6) { animation-delay: calc(var(--flow) * 10 / 12); }
     .climb-captions span:nth-child(2) { animation-delay: calc(var(--climb) * 0.18); }
     .climb-captions span:nth-child(3) { animation-delay: calc(var(--climb) * 0.36); }
     .climb-captions span:nth-child(4) { animation-delay: calc(var(--climb) * 0.54); }
     .climb-captions span:nth-child(5) { animation-delay: calc(var(--climb) * 0.74); }
-    @keyframes cap-climb {
-      0%, 16% { opacity: 1; }
-      18%, 100% { opacity: 0; }
-    }
-    .loop-captions span:not(.rest) { animation: cap-loop var(--loop) linear infinite; }
-    .loop-captions span:nth-child(1) { animation-delay: 0s; }
     .loop-captions span:nth-child(2) { animation-delay: calc(var(--loop) / 6); }
     .loop-captions span:nth-child(3) { animation-delay: calc(var(--loop) * 2 / 6); }
     .loop-captions span:nth-child(4) { animation-delay: calc(var(--loop) * 3 / 6); }
     .loop-captions span:nth-child(5) { animation-delay: calc(var(--loop) * 4 / 6); }
     .loop-captions span:nth-child(6) { animation-delay: calc(var(--loop) * 5 / 6); }
+    .grow-captions span:nth-child(2) { animation-delay: calc(var(--grow) * 2 / 12); }
+    .grow-captions span:nth-child(3) { animation-delay: calc(var(--grow) * 4 / 12); }
+    .grow-captions span:nth-child(4) { animation-delay: calc(var(--grow) * 6 / 12); }
+    .grow-captions span:nth-child(5) { animation-delay: calc(var(--grow) * 8 / 12); }
+    .grow-captions span:nth-child(6) { animation-delay: calc(var(--grow) * 10 / 12); }
+    @keyframes cap-flow {
+      0%, 16.2% { opacity: 1; }
+      16.7%, 100% { opacity: 0; }
+    }
     @keyframes cap-loop {
       0%, 15.5% { opacity: 1; }
       16.7%, 100% { opacity: 0; }
     }
-    .tel-captions span:not(.rest) { animation: cap-tel var(--tel) linear infinite; }
-    .tel-captions span:nth-child(1) { animation-delay: 0s; }
-    .tel-captions span:nth-child(2) { animation-delay: calc(var(--tel) * 2 / 12); }
-    .tel-captions span:nth-child(3) { animation-delay: calc(var(--tel) * 4 / 12); }
-    .tel-captions span:nth-child(4) { animation-delay: calc(var(--tel) * 6 / 12); }
-    .tel-captions span:nth-child(5) { animation-delay: calc(var(--tel) * 8 / 12); }
-    .tel-captions span:nth-child(6) { animation-delay: calc(var(--tel) * 10 / 12); }
-    @keyframes cap-tel {
-      0%, 16.2% { opacity: 1; }
-      16.7%, 100% { opacity: 0; }
-    }
-    .in-captions span:not(.rest) { animation: cap-in var(--in) linear infinite; }
-    .in-captions span:nth-child(1) { animation-delay: 0s; }
-    .in-captions span:nth-child(2) { animation-delay: calc(var(--in) * 2 / 12); }
-    .in-captions span:nth-child(3) { animation-delay: calc(var(--in) * 4 / 12); }
-    .in-captions span:nth-child(4) { animation-delay: calc(var(--in) * 6 / 12); }
-    .in-captions span:nth-child(5) { animation-delay: calc(var(--in) * 8 / 12); }
-    .in-captions span:nth-child(6) { animation-delay: calc(var(--in) * 10 / 12); }
-    @keyframes cap-in {
+    @keyframes cap-grow {
       0%, 16.2% { opacity: 1; }
       16.7%, 100% { opacity: 0; }
     }
     svg { display: block; width: 100%; height: auto; }
-    .node { fill: var(--d4); stroke: #3a4a42; stroke-width: 1.5; }
+    .node { fill: var(--d4); stroke: #3a4a42; stroke-width: 2; }
     .node-on { stroke: var(--a); animation: node-on var(--flow) linear infinite; }
     .n1 { animation-delay: 0s; }
     .n2 { animation-delay: calc(var(--flow) * 2 / 12); }
@@ -166,35 +187,31 @@
     .n5 { animation-delay: calc(var(--flow) * 8 / 12); }
     .n6 { animation-delay: calc(var(--flow) * 10 / 12); }
     @keyframes node-on {
-      0%, 16.2% { stroke: var(--a); fill: #1a120f; }
+      0%, 16.2% { stroke: var(--a); fill: #2a100c; }
       16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
     }
-    .tn { animation: tel-on var(--tel) linear infinite; }
-    .tn1 { animation-delay: 0s; }
-    .tn2 { animation-delay: calc(var(--tel) * 2 / 12); }
-    .tn3 { animation-delay: calc(var(--tel) * 4 / 12); }
-    .tn4 { animation-delay: calc(var(--tel) * 6 / 12); }
-    .tn5 { animation-delay: calc(var(--tel) * 8 / 12); }
-    .tn6 { animation-delay: calc(var(--tel) * 10 / 12); }
+    .tn, .in, .gn { animation: tel-on var(--tel) linear infinite; }
+    .in { animation-duration: var(--in); }
+    .gn { animation-duration: var(--grow); }
+    .tn1, .in1, .gn1 { animation-delay: 0s; }
+    .tn2, .in2 { animation-delay: calc(var(--tel) * 2 / 12); }
+    .tn3, .in3 { animation-delay: calc(var(--tel) * 4 / 12); }
+    .tn4, .in4 { animation-delay: calc(var(--tel) * 6 / 12); }
+    .tn5, .in5 { animation-delay: calc(var(--tel) * 8 / 12); }
+    .tn6, .in6 { animation-delay: calc(var(--tel) * 10 / 12); }
+    .gn2 { animation-delay: calc(var(--grow) * 2 / 12); }
+    .gn3 { animation-delay: calc(var(--grow) * 4 / 12); }
+    .gn4 { animation-delay: calc(var(--grow) * 6 / 12); }
+    .gn5 { animation-delay: calc(var(--grow) * 8 / 12); }
+    .gn6 { animation-delay: calc(var(--grow) * 10 / 12); }
     @keyframes tel-on {
-      0%, 16.2% { stroke: var(--a); fill: #1a120f; }
+      0%, 16.2% { stroke: var(--a); fill: #2a100c; }
       16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
     }
-    .in { animation: in-on var(--in) linear infinite; }
-    .in1 { animation-delay: 0s; }
-    .in2 { animation-delay: calc(var(--in) * 2 / 12); }
-    .in3 { animation-delay: calc(var(--in) * 4 / 12); }
-    .in4 { animation-delay: calc(var(--in) * 6 / 12); }
-    .in5 { animation-delay: calc(var(--in) * 8 / 12); }
-    .in6 { animation-delay: calc(var(--in) * 10 / 12); }
-    @keyframes in-on {
-      0%, 16.2% { stroke: var(--a); fill: #1a120f; }
-      16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
-    }
-    .label { fill: var(--chalk); font-family: var(--sans); font-size: 12px; font-weight: 560; }
+    .label { fill: var(--chalk); font-family: var(--sans); font-size: 13px; font-weight: 650; }
     .sub { fill: var(--steel); font-family: var(--sans); font-size: 10px; font-weight: 450; }
-    .track { fill: none; stroke: #3a4a42; stroke-width: 1.5; }
-    .return { fill: none; stroke: #3a4a42; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .track { fill: none; stroke: #3a4a42; stroke-width: 2; }
+    .return { fill: none; stroke: #3a4a42; stroke-width: 2; stroke-dasharray: 5 5; }
     .token { fill: var(--a); offset-rotate: 0deg; }
     .flow-token {
       offset-path: path("M 170 28 V 86 V 156 V 226 V 296 V 366 H 36 V 86 H 170");
@@ -202,16 +219,11 @@
     }
     @keyframes travel {
       0% { offset-distance: 0%; }
-      14% { offset-distance: 12%; }
-      16% { offset-distance: 12%; }
-      30% { offset-distance: 26%; }
-      32% { offset-distance: 26%; }
-      46% { offset-distance: 40%; }
-      48% { offset-distance: 40%; }
-      62% { offset-distance: 54%; }
-      64% { offset-distance: 54%; }
-      78% { offset-distance: 68%; }
-      82% { offset-distance: 68%; }
+      14%, 16% { offset-distance: 12%; }
+      30%, 32% { offset-distance: 26%; }
+      46%, 48% { offset-distance: 40%; }
+      62%, 64% { offset-distance: 54%; }
+      78%, 82% { offset-distance: 68%; }
       100% { offset-distance: 100%; }
     }
     .tel-token {
@@ -240,66 +252,57 @@
       80%, 84% { offset-distance: 78%; }
       100% { offset-distance: 100%; }
     }
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .split div {
-      border: var(--rule) solid #3a4a42;
-      padding: 10px 10px 11px;
-    }
-    .split b {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-    .split span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--steel);
-      line-height: 1.3;
-    }
-    .panel.dark .split b { color: var(--chalk); }
-    .split .park { border-color: var(--a); }
-    .split .park b { color: var(--a); }
-    .roles { display: grid; gap: 0; border-top: var(--rule) solid var(--ink); }
+    .roles { display: grid; gap: 8px; }
     .role {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 6px 12px;
-      padding: 11px 0;
-      border-bottom: var(--rule) solid var(--chalk);
+      gap: 4px 12px;
+      padding: 14px 14px 15px;
+      border: 2px solid var(--ink);
+      background: var(--white);
     }
-    .role strong { font-weight: 650; letter-spacing: -0.02em; }
+    .role strong {
+      display: block;
+      font-size: 1.0625rem;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
     .role span { color: var(--steel-ink); font-size: 0.875rem; }
     .from {
       font-size: 0.75rem;
-      color: var(--steel-ink);
+      font-weight: 650;
+      color: var(--a-ink);
       text-align: right;
       align-self: start;
-      padding-top: 2px;
+      padding-top: 3px;
     }
-    .rungs { display: grid; gap: 8px; }
+    .role.later {
+      border-style: dashed;
+      border-color: var(--steel);
+      background: var(--chalk);
+    }
+    .role.later strong { color: var(--steel-ink); }
+    .role.later .from { color: var(--steel-ink); }
+    .rungs { display: grid; gap: 0; }
     .rung {
-      border: var(--rule) solid var(--ink);
-      padding: 10px 12px 10px 36px;
+      border: 2px solid var(--ink);
+      border-bottom-width: 0;
+      padding: 12px 14px 12px 48px;
       position: relative;
+      background: var(--white);
     }
+    .rung:last-of-type { border-bottom-width: 2px; }
     .rung::before {
       content: "";
       position: absolute;
-      left: 12px;
-      top: 14px;
-      width: 10px;
-      height: 10px;
+      left: 16px;
+      top: 16px;
+      width: 16px;
+      height: 16px;
       background: var(--chalk);
     }
-    .rung b { display: block; font-size: 0.8125rem; font-weight: 700; letter-spacing: -0.02em; }
-    .rung span { display: block; color: var(--steel-ink); font-size: 0.8125rem; margin-top: 2px; }
+    .rung b { display: block; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.04em; }
+    .rung span { display: block; color: var(--steel-ink); font-size: 0.875rem; margin-top: 2px; }
     .r0, .r0::before, .r1, .r1::before, .r2, .r2::before, .r3, .r3::before {
       animation-duration: var(--climb);
       animation-timing-function: linear;
@@ -314,20 +317,20 @@
     .r2::before { animation-name: mark-l2; }
     .r3::before { animation-name: mark-l3; }
     @keyframes border-l0 {
-      0%, 16%, 96%, 100% { border-color: var(--a); }
-      17%, 95% { border-color: var(--ink); }
+      0%, 16%, 96%, 100% { border-color: var(--a); background: #fff4f1; }
+      17%, 95% { border-color: var(--ink); background: var(--white); }
     }
     @keyframes border-l1 {
-      0%, 17%, 33%, 73%, 93%, 100% { border-color: var(--ink); }
-      18%, 32%, 74%, 92% { border-color: var(--a); }
+      0%, 17%, 33%, 73%, 93%, 100% { border-color: var(--ink); background: var(--white); }
+      18%, 32%, 74%, 92% { border-color: var(--a); background: #fff4f1; }
     }
     @keyframes border-l2 {
-      0%, 35%, 51%, 100% { border-color: var(--ink); }
-      36%, 50% { border-color: var(--a); }
+      0%, 35%, 51%, 100% { border-color: var(--ink); background: var(--white); }
+      36%, 50% { border-color: var(--a); background: #fff4f1; }
     }
     @keyframes border-l3 {
-      0%, 53%, 71%, 100% { border-color: var(--ink); }
-      54%, 70% { border-color: var(--a); }
+      0%, 53%, 71%, 100% { border-color: var(--ink); background: var(--white); }
+      54%, 70% { border-color: var(--a); background: #fff4f1; }
     }
     @keyframes mark-l0 {
       0%, 16%, 96%, 100% { background: var(--a); }
@@ -348,23 +351,23 @@
     .incident {
       opacity: 0;
       color: var(--a-ink);
-      font-size: 0.75rem;
-      font-weight: 650;
-      margin-top: 8px;
+      font-size: 0.8125rem;
+      font-weight: 750;
+      margin-top: 10px;
       animation: inc var(--climb) linear infinite;
     }
     @keyframes inc {
       0%, 71%, 93%, 100% { opacity: 0; }
       74%, 88% { opacity: 1; }
     }
-    .note { color: var(--steel-ink); font-size: 0.8125rem; margin-top: 10px; }
+    .note { color: var(--steel-ink); font-size: 0.875rem; margin-top: 12px; }
     .legend, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .legend { margin-bottom: 10px; }
     .chip {
-      border: var(--rule) solid var(--ink);
-      padding: 5px 8px;
+      border: 2px solid var(--ink);
+      padding: 6px 9px;
       font-size: 0.75rem;
-      font-weight: 520;
+      font-weight: 650;
       line-height: 1.25;
     }
     .chip.have { border-color: var(--have); color: var(--have); }
@@ -388,34 +391,88 @@
       0%, 15.5% { fill: var(--a); }
       16.7%, 100% { fill: #c9d6cd; }
     }
-    .loop-label { fill: var(--ink); font-family: var(--sans); font-size: 11px; font-weight: 600; }
-    .hub { fill: var(--ink); font-family: var(--sans); font-size: 11px; font-weight: 650; }
-    .hub-sub { fill: var(--steel-ink); font-family: var(--sans); font-size: 9px; }
+    .loop-label { fill: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 700; }
+    .hub { fill: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 750; }
+    .hub-sub { fill: var(--steel-ink); font-family: var(--sans); font-size: 10px; }
     .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
     .metric {
-      border: var(--rule) solid var(--chalk);
-      padding: 8px 10px;
+      border: 2px solid var(--chalk);
+      padding: 10px 10px;
+      font-size: 0.8125rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .split div {
+      border: 2px solid #3a4a42;
+      padding: 10px 10px 11px;
+    }
+    .split b {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .split span {
+      display: block;
       font-size: 0.75rem;
-      font-weight: 560;
-      letter-spacing: -0.01em;
+      color: var(--steel);
+      line-height: 1.3;
+    }
+    .panel.dark .split b { color: var(--chalk); }
+    .split .park { border-color: var(--a); }
+    .split .park b { color: var(--a); }
+    .later-bot { opacity: 0.14; animation: later-pay var(--grow) linear infinite; }
+    .later-gro { opacity: 0.14; animation: later-gro var(--grow) linear infinite; }
+    .split-line { stroke: var(--a); stroke-width: 2; fill: none; stroke-dasharray: 6 6; opacity: 0; }
+    .line-pay { animation: line-pay var(--grow) linear infinite; }
+    .line-gro { animation: line-gro var(--grow) linear infinite; }
+    @keyframes later-pay {
+      0%, 38% { opacity: 0.14; stroke: #3a4a42; }
+      46%, 86% { opacity: 1; stroke: var(--a); fill: #2a100c; }
+      94%, 100% { opacity: 0.14; stroke: #3a4a42; fill: var(--d4); }
+    }
+    @keyframes later-gro {
+      0%, 54% { opacity: 0.14; stroke: #3a4a42; }
+      62%, 86% { opacity: 1; stroke: var(--a); fill: #2a100c; }
+      94%, 100% { opacity: 0.14; stroke: #3a4a42; fill: var(--d4); }
+    }
+    @keyframes line-pay {
+      0%, 38% { opacity: 0; }
+      46%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    @keyframes line-gro {
+      0%, 54% { opacity: 0; }
+      62%, 86% { opacity: 1; }
+      94%, 100% { opacity: 0; }
     }
     .decisions { display: grid; gap: 10px; }
     @media (min-width: 520px) {
       .decisions { grid-template-columns: 1fr 1fr; }
     }
-    .card { border: var(--rule) solid var(--ink); padding: 14px; }
+    .card { border: 2px solid var(--ink); padding: 16px; background: var(--white); }
     .card h3 {
       margin: 0 0 8px;
-      font-size: 0.8125rem;
-      font-weight: 650;
-      color: var(--steel-ink);
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--a-ink);
     }
     .card ul { margin: 0; padding: 0; list-style: none; }
     .card li {
       position: relative;
-      padding: 0 0 6px 16px;
+      padding: 0 0 8px 16px;
       font-size: 0.9375rem;
-      font-weight: 500;
+      font-weight: 550;
+      letter-spacing: -0.02em;
     }
     .card li:last-child { padding-bottom: 0; }
     .card li::before {
@@ -429,13 +486,16 @@
     }
     .card.open li::before, .card.proposed li::before {
       background: transparent;
-      border: var(--rule) solid var(--ink);
-      width: 7px;
-      height: 7px;
+      border: 2px solid var(--ink);
+      width: 8px;
+      height: 8px;
     }
     .card.proposed { border-style: dashed; }
+    .card.locked { background: var(--ink); color: var(--white); }
+    .card.locked h3 { color: var(--a); }
+    .card.locked li::before { background: var(--a); }
     .next {
-      border-top: var(--rule) solid var(--ink);
+      border-top: 2px solid var(--ink);
       padding-top: 16px;
       color: var(--steel-ink);
       font-size: 0.875rem;
@@ -443,34 +503,41 @@
     footer { color: var(--steel-ink); font-size: 0.75rem; margin-top: 8px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .token, .node-on, .tn, .in, .incident, .tick-on,
+      .token, .node-on, .tn, .in, .gn, .incident, .tick-on, .later-bot, .later-gro, .split-line,
       .r0, .r1, .r2, .r3, .r0::before, .r1::before, .r2::before, .r3::before,
-      .flow-captions span, .climb-captions span, .loop-captions span, .tel-captions span, .in-captions span {
+      .flow-captions span, .climb-captions span, .loop-captions span, .tel-captions span, .in-captions span, .grow-captions span {
         animation: none !important;
       }
-      .node-on, .tn, .in { stroke: #3a4a42; fill: var(--d4); }
+      .node-on, .tn, .in, .gn { stroke: #3a4a42; fill: var(--d4); }
       .token { opacity: 0; }
       .incident { display: none; }
       .captions span { opacity: 0; position: absolute; }
       .captions .rest { opacity: 1; position: static; }
       .tick-on { fill: #c9d6cd; }
-      .rung { border-color: var(--ink) !important; }
+      .rung { border-color: var(--ink) !important; background: var(--white) !important; }
       .rung::before { background: var(--chalk) !important; }
+      .later-bot, .later-gro { opacity: 0.45; stroke: #3a4a42; }
+      .split-line { opacity: 0.6; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <p class="kicker">Planning only</p>
-    <h1>Bot company plan</h1>
-    <p class="goal">An autonomous company run by bots, plus you. First client: La Pana.</p>
-    <p class="lede">You decide at the start. The company learns to run apps, incidents, security and every other area without you as the blocker. Nothing has been created yet.</p>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Planning only</p>
+      <h1>Five good bots.<br><em>Split when it’s real.</em></h1>
+      <p class="goal">An autonomous company run by bots, plus you. First client: La Pana.</p>
+      <p class="lede">You decide at the start. The company learns to run apps, incidents, security and every other area without you as the blocker. Nothing has been created yet.</p>
+    </div>
+  </header>
 
+  <div class="page">
+  <main class="wrap">
     <section>
       <h2>How work moves</h2>
       <div class="panel dark">
         <div class="panel-body">
-          <svg viewBox="0 0 340 404" role="img" aria-label="A request moves from you to the chief of staff, then a scope bot, QA, and Platform, who ships it. Monitoring feeds incidents back.">
+          <svg viewBox="0 0 340 404" role="img" aria-label="A request moves from you to the chief of staff, then a scope bot. Heavy coding runs through Claude Code. QA checks it, and Platform ships. Monitoring feeds incidents back.">
             <path class="track" d="M170 28 V366"/>
             <path class="return" d="M170 366 H36 V86 H138"/>
             <rect class="node node-on n1" x="90" y="8" width="160" height="40"/>
@@ -479,12 +546,13 @@
             <text class="label" x="170" y="91" text-anchor="middle">Chief of staff</text>
             <rect class="node node-on n3" x="90" y="136" width="160" height="40"/>
             <text class="label" x="170" y="155" text-anchor="middle">Scope bot</text>
-            <text class="sub" x="170" y="169" text-anchor="middle">builds the slice</text>
+            <text class="sub" x="170" y="169" text-anchor="middle">plans and reviews</text>
             <rect class="node node-on n4" x="90" y="206" width="160" height="40"/>
-            <text class="label" x="170" y="231" text-anchor="middle">QA reviews</text>
+            <text class="label" x="170" y="225" text-anchor="middle">Claude Code</text>
+            <text class="sub" x="170" y="239" text-anchor="middle">heavy coding, off the box</text>
             <rect class="node node-on n5" x="90" y="276" width="160" height="40"/>
-            <text class="label" x="170" y="295" text-anchor="middle">Platform</text>
-            <text class="sub" x="170" y="309" text-anchor="middle">merges and ships</text>
+            <text class="label" x="170" y="295" text-anchor="middle">QA, then Platform</text>
+            <text class="sub" x="170" y="309" text-anchor="middle">exact SHA, then merge</text>
             <rect class="node node-on n6" x="90" y="346" width="160" height="40"/>
             <text class="label" x="170" y="365" text-anchor="middle">Monitor</text>
             <text class="sub" x="170" y="379" text-anchor="middle">incidents come back</text>
@@ -492,64 +560,99 @@
           </svg>
           <p class="captions flow-captions">
             <span>You ask for a change.</span>
-            <span>The chief of staff turns it into a task.</span>
-            <span>A scope bot builds the slice, end to end.</span>
-            <span>QA checks it against the spec and tests.</span>
-            <span>Platform merges the approved commit and ships.</span>
+            <span>The chief of staff turns it into a task and routes it.</span>
+            <span>A scope bot plans and reviews the slice.</span>
+            <span>Claude Code does the heavy coding, off the shared box, and opens a pull request.</span>
+            <span>QA approves an exact commit. Platform merges only that commit and ships.</span>
             <span>Monitoring watches live traffic and feeds incidents back.</span>
-            <span class="rest">You ask, the chief of staff assigns, a scope bot builds, QA checks, Platform ships, and monitoring feeds incidents back.</span>
+            <span class="rest">You ask, the chief of staff assigns, a scope bot plans, Claude Code builds, QA and Platform ship, and monitoring feeds incidents back.</span>
           </p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>The team, by scope</h2>
+      <h2>Start with five. Grow by splits.</h2>
       <div class="roles">
-        <div class="role"><div><strong>Chief of staff</strong><span> — priorities, digest, intake</span></div><div class="from">from Eddie</div></div>
-        <div class="role"><div><strong>Product</strong><span> — specs, prototypes, UX</span></div><div class="from">from Muse</div></div>
-        <div class="role"><div><strong>Platform</strong><span> — CI, infra, ship, monitoring</span></div><div class="from">from Eddie</div></div>
-        <div class="role"><div><strong>QA / Governance</strong><span> — tests, review, bot-builder, spot-check</span></div><div class="from">from Sentinel</div></div>
-        <div class="role"><div><strong>Ordering and Storefront</strong><span> — menu, cart, checkout</span></div><div class="from">from Pixel</div></div>
-        <div class="role"><div><strong>Store operations</strong><span> — staff board, till, kitchen</span></div><div class="from">from Kernel</div></div>
-        <div class="role"><div><strong>Payments and Accounting</strong><span> — invoices, money module</span></div><div class="from">new</div></div>
-        <div class="role"><div><strong>Growth and Client success</strong><span> — onboarding, support</span></div><div class="from">new</div></div>
+        <div class="role"><div><strong>Chief of staff</strong><span>One front door: intake, digest, usage</span></div><div class="from">from Eddie</div></div>
+        <div class="role"><div><strong>Product</strong><span>Specs, prototypes, UX sign-off</span></div><div class="from">from Muse</div></div>
+        <div class="role"><div><strong>Platform</strong><span>CI, infra, incidents, security</span></div><div class="from">from Eddie</div></div>
+        <div class="role"><div><strong>QA / Governance</strong><span>Tests, review, spot-check</span></div><div class="from">from Sentinel</div></div>
+        <div class="role"><div><strong>Product engineer</strong><span>Full-stack slice, via Claude Code</span></div><div class="from">from Pixel and Kernel</div></div>
+        <div class="role later"><div><strong>Payments</strong><span>Money module and invoices, after a split</span></div><div class="from">later</div></div>
+        <div class="role later"><div><strong>Growth</strong><span>Onboarding and support, after a split</span></div><div class="from">later</div></div>
       </div>
-      <p class="note">Every scope exists from day one. Work can still be sequenced.</p>
+      <p class="note">Every business scope is written as a playbook from day one. Only five bots go live at first. Recommended, not decided.</p>
+    </section>
+
+    <section>
+      <h2>How the team grows</h2>
+      <div class="panel dark">
+        <div class="panel-body">
+          <svg viewBox="0 0 340 360" role="img" aria-label="Five live bots start the company. A weekly audit watches load. When a bot is overloaded, and after your yes, Payments splits from the product engineer and Growth splits from the chief of staff.">
+            <rect class="node gn gn1" x="90" y="8" width="160" height="36"/>
+            <text class="label" x="170" y="31" text-anchor="middle">Weekly audit</text>
+            <path class="track" d="M170 44 V64"/>
+            <rect class="node gn gn2" x="16" y="64" width="152" height="40"/>
+            <text class="label" x="92" y="89" text-anchor="middle">Chief of staff</text>
+            <rect class="node gn gn2" x="16" y="114" width="152" height="40"/>
+            <text class="label" x="92" y="139" text-anchor="middle">Product</text>
+            <rect class="node gn gn2" x="16" y="164" width="152" height="40"/>
+            <text class="label" x="92" y="189" text-anchor="middle">Platform</text>
+            <rect class="node gn gn2" x="16" y="214" width="152" height="40"/>
+            <text class="label" x="92" y="239" text-anchor="middle">QA / Governance</text>
+            <rect class="node gn gn3" x="16" y="264" width="152" height="40"/>
+            <text class="label" x="92" y="283" text-anchor="middle">Product engineer</text>
+            <text class="sub" x="92" y="297" text-anchor="middle">ordering, store, payments</text>
+            <path class="split-line line-gro" d="M168 84 H196"/>
+            <rect class="node later-gro" x="188" y="64" width="136" height="40"/>
+            <text class="label" x="256" y="83" text-anchor="middle">Growth</text>
+            <text class="sub" x="256" y="97" text-anchor="middle">after your yes</text>
+            <path class="split-line line-pay" d="M168 284 H196"/>
+            <rect class="node later-bot" x="188" y="264" width="136" height="40"/>
+            <text class="label" x="256" y="283" text-anchor="middle">Payments</text>
+            <text class="sub" x="256" y="297" text-anchor="middle">after your yes</text>
+          </svg>
+          <p class="captions grow-captions">
+            <span>Start with five live bots. Every other scope is a playbook.</span>
+            <span>The weekly audit watches load and wasted usage.</span>
+            <span>When the product engineer is doing two jobs, the bot-builder drafts a split.</span>
+            <span>After your yes, Payments becomes its own bot.</span>
+            <span>The same happens for Growth, when that work is real.</span>
+            <span>No new bot without a trigger and your yes.</span>
+            <span class="rest">Five live bots. Payments and Growth split off only when the audit shows overload, and only with your yes. Recommended, not decided.</span>
+          </p>
+        </div>
+      </div>
     </section>
 
     <section>
       <h2>How autonomy grows</h2>
-      <div class="panel">
-        <div class="panel-body">
-          <div class="rungs">
-            <div class="rung r3"><b>L3</b><span>Acts, and it shows up in the weekly audit.</span></div>
-            <div class="rung r2"><b>L2</b><span>Acts inside guardrails, then reports.</span></div>
-            <div class="rung r1"><b>L1</b><span>Acts after your yes.</span></div>
-            <div class="rung r0"><b>L0</b><span>Drafts. You act.</span></div>
-          </div>
-          <p class="incident">Incident — the action drops a level.</p>
-          <p class="captions climb-captions">
-            <span>A new action starts at L0: the bot drafts, you decide.</span>
-            <span>A playbook and passing evals can take it to L1.</span>
-            <span>A clean record promotes it to L2: it acts, then tells you.</span>
-            <span>A longer clean run can reach L3, still inside caps.</span>
-            <span>An incident drops it back. It has to earn the level again.</span>
-            <span class="rest">An action class climbs L0 to L3 after a playbook, evals and a clean record, and drops after an incident. This path is still open.</span>
-          </p>
-          <p class="note">This promotion path is still open: not locked in, not rejected.</p>
-          <p class="note" style="margin-top:12px">Always human, if this path is adopted:</p>
-          <div class="chips" style="margin-top:8px">
-            <span class="chip">Spend above a cap</span>
-            <span class="chip">Legal and contracts</span>
-            <span class="chip">Deleting data</span>
-            <span class="chip">New bots or people</span>
-            <span class="chip">Sign-ups</span>
-            <span class="chip">Pricing</span>
-            <span class="chip">Public posts and external sends</span>
-            <span class="chip">Breach notice</span>
-          </div>
-        </div>
+      <div class="rungs">
+        <div class="rung r3"><b>L3</b><span>Acts, and it shows up in the weekly audit.</span></div>
+        <div class="rung r2"><b>L2</b><span>Acts inside guardrails, then reports.</span></div>
+        <div class="rung r1"><b>L1</b><span>Acts after your yes.</span></div>
+        <div class="rung r0"><b>L0</b><span>Drafts. You act.</span></div>
+      </div>
+      <p class="incident">Incident — the action drops a level.</p>
+      <p class="captions climb-captions">
+        <span>A new action starts at L0: the bot drafts, you decide.</span>
+        <span>A playbook and passing evals can take it to L1.</span>
+        <span>A clean record promotes it to L2: it acts, then tells you.</span>
+        <span>A longer clean run can reach L3, still inside caps.</span>
+        <span>An incident drops it back. It has to earn the level again.</span>
+        <span class="rest">An action class climbs L0 to L3 after a playbook, evals and a clean record, and drops after an incident. This path is still open.</span>
+      </p>
+      <p class="note">This promotion path is still open: not locked in, not rejected. If you can't undo it in under a minute, park it and ask.</p>
+      <div class="chips" style="margin-top:10px">
+        <span class="chip">Spend above a cap</span>
+        <span class="chip">Legal and contracts</span>
+        <span class="chip">Deleting data</span>
+        <span class="chip">New bots or people</span>
+        <span class="chip">Sign-ups</span>
+        <span class="chip">Pricing</span>
+        <span class="chip">Public posts and external sends</span>
+        <span class="chip">Breach notice</span>
       </div>
     </section>
 
@@ -557,7 +660,7 @@
       <h2>Intake and the one-minute rule</h2>
       <div class="panel dark">
         <div class="panel-body">
-          <svg viewBox="0 0 340 390" role="img" aria-label="Bugs, complaints and ideas come in from monitoring, support and X. The chief of staff routes each one to a scope bot, which plans the work and runs cloud agents in parallel. They return a pull request with proof. Reversible work is logged; anything you cannot undo in under a minute is parked for you.">
+          <svg viewBox="0 0 340 390" role="img" aria-label="Bugs, complaints and ideas come in from monitoring, support and X. The chief of staff routes each one to a scope bot, which plans the work. Claude Code does the heavy coding. They return a pull request with proof. Reversible work is logged; anything you cannot undo in under a minute is parked for you.">
             <path class="track" d="M64 44 V70 H170"/>
             <path class="track" d="M170 44 V70"/>
             <path class="track" d="M276 44 V70 H170"/>
@@ -579,14 +682,14 @@
             <text class="label" x="170" y="149" text-anchor="middle">Scope bot</text>
             <text class="sub" x="170" y="163" text-anchor="middle">plans and reviews</text>
             <rect class="node in in4" x="16" y="200" width="96" height="36"/>
-            <text class="label" x="64" y="223" text-anchor="middle">Agent</text>
+            <text class="label" x="64" y="223" text-anchor="middle">Code</text>
             <rect class="node in in4" x="122" y="200" width="96" height="36"/>
-            <text class="label" x="170" y="223" text-anchor="middle">Agent</text>
+            <text class="label" x="170" y="223" text-anchor="middle">Code</text>
             <rect class="node in in4" x="228" y="200" width="96" height="36"/>
-            <text class="label" x="276" y="223" text-anchor="middle">Agent</text>
+            <text class="label" x="276" y="223" text-anchor="middle">Code</text>
             <rect class="node in in5" x="90" y="260" width="160" height="40"/>
             <text class="label" x="170" y="279" text-anchor="middle">PR with proof</text>
-            <text class="sub" x="170" y="293" text-anchor="middle">screenshots and video</text>
+            <text class="sub" x="170" y="293" text-anchor="middle">Claude Code, then QA</text>
             <rect class="node in in6" x="16" y="330" width="138" height="40"/>
             <text class="label" x="85" y="349" text-anchor="middle">Do and log</text>
             <text class="sub" x="85" y="363" text-anchor="middle">under a minute</text>
@@ -598,11 +701,11 @@
           <p class="captions in-captions">
             <span>Routines pull in bugs, complaints and ideas.</span>
             <span>The chief of staff routes each one to its scope owner.</span>
-            <span>The scope bot plans and reviews. Cloud agents do the heavy coding in parallel.</span>
+            <span>The scope bot plans and reviews. Claude Code does the heavy coding, off the shared box.</span>
             <span>They come back with a pull request, screenshots and video.</span>
             <span>If you can undo it in under a minute, it is done and logged.</span>
             <span>If you cannot, it is parked for you. Sends, money, posts, deletes and sign-ups always wait.</span>
-            <span class="rest">The chief of staff routes inbound work. Scope bots plan and review, and cloud agents build in parallel. If you cannot undo it in under a minute, it is parked. Proposed, not built.</span>
+            <span class="rest">The chief of staff routes inbound work. Scope bots plan and review, and Claude Code builds. If you cannot undo it in under a minute, it is parked. Proposed, not built.</span>
           </p>
           <div class="split">
             <div>
@@ -614,7 +717,7 @@
               <span>Sends, money, public posts, deletes and sign-ups always wait for you.</span>
             </div>
           </div>
-          <p class="note">A bot-builder role, held by QA or the chief of staff, drafts new charters and audits usage waste. Creating a bot still needs your yes. Each week every bot self-reports, and QA spot-checks one output per routine, because a bot grading itself has a blind spot. Inspired by a secondhand recap, not copied as a headcount.</p>
+          <p class="note">Heavy coding uses a company Claude subscription, preferably through the official GitHub App and Actions, not on the shared box. That subscription needs your go-ahead. Claude Code may only open a branch. QA still approves the exact commit, and Platform merges only that commit. Each run is logged.</p>
         </div>
       </div>
     </section>
@@ -653,7 +756,7 @@
             <span>The dashboard shows spend, errors, cycle time and how often you had to step in.</span>
             <span>Tripwires watch budgets, failures and KPI thresholds.</span>
             <span>A tripwire can demote an action class, or trip the kill switch.</span>
-            <span>The weekly audit reads the ledger, not scattered log files.</span>
+            <span>The weekly audit reads the ledger, including Claude Code runs.</span>
             <span class="rest">Bot actions become ledger events. Those feed a dashboard and tripwires, which can demote an action, trip the kill switch, or go into the weekly audit. Proposed, not built.</span>
           </p>
           <div class="metrics">
@@ -664,7 +767,7 @@
             <div class="metric">Incidents and recovery</div>
             <div class="metric">How often you step in</div>
           </div>
-          <p class="note">Inputs are stored as links, never as secrets or tenant data. No business figures. Proposed: start with a JSONL file for merges, CI, security checks and foreman check-ins. No new vendor.</p>
+          <p class="note">Inputs are stored as links, never as secrets or tenant data. No business figures. Proposed: start with a JSONL file for merges, CI, security checks and foreman check-ins, then Claude Code runs. No new vendor for the ledger.</p>
         </div>
       </div>
     </section>
@@ -704,26 +807,24 @@
       <h2>Company-os and the weekly audit</h2>
       <div class="panel">
         <div class="panel-body">
-          <div class="loop-wrap">
-            <svg viewBox="0 0 320 336" role="img" aria-label="Weekly audit loop: audit, pull request, review, tag a version, compare or roll back, then a drift check.">
-              <circle cx="160" cy="168" r="108" fill="none" stroke="#eef2ef" stroke-width="2"/>
-              <circle class="tick tick-on t1" cx="160" cy="60" r="6"/>
-              <circle class="tick tick-on t2" cx="253.5" cy="114" r="6"/>
-              <circle class="tick tick-on t3" cx="253.5" cy="222" r="6"/>
-              <circle class="tick tick-on t4" cx="160" cy="276" r="6"/>
-              <circle class="tick tick-on t5" cx="66.5" cy="222" r="6"/>
-              <circle class="tick tick-on t6" cx="66.5" cy="114" r="6"/>
-              <text class="loop-label" x="160" y="42" text-anchor="middle">Audit</text>
-              <text class="loop-label" x="270" y="118" text-anchor="start">PR</text>
-              <text class="loop-label" x="270" y="226" text-anchor="start">Review</text>
-              <text class="loop-label" x="160" y="304" text-anchor="middle">Tag version</text>
-              <text class="loop-label" x="12" y="226" text-anchor="start">Compare</text>
-              <text class="loop-label" x="12" y="118" text-anchor="start">Drift</text>
-              <text class="hub" x="160" y="162" text-anchor="middle">company-os</text>
-              <text class="hub-sub" x="160" y="178" text-anchor="middle">versioned setup</text>
-              <circle class="token loop-token" r="5" cx="0" cy="0"/>
-            </svg>
-          </div>
+          <svg viewBox="0 0 320 336" role="img" aria-label="A weekly audit looks at the versioned company-os setup, opens a pull request, gets a review, tags a version, compares or rolls back, and checks for drift.">
+            <circle cx="160" cy="168" r="108" fill="none" stroke="#d7ddd8" stroke-width="2"/>
+            <circle class="tick tick-on t1" cx="160" cy="60" r="6"/>
+            <circle class="tick tick-on t2" cx="253.5" cy="114" r="6"/>
+            <circle class="tick tick-on t3" cx="253.5" cy="222" r="6"/>
+            <circle class="tick tick-on t4" cx="160" cy="276" r="6"/>
+            <circle class="tick tick-on t5" cx="66.5" cy="222" r="6"/>
+            <circle class="tick tick-on t6" cx="66.5" cy="114" r="6"/>
+            <text class="loop-label" x="160" y="42" text-anchor="middle">Audit</text>
+            <text class="loop-label" x="270" y="118" text-anchor="start">PR</text>
+            <text class="loop-label" x="270" y="226" text-anchor="start">Review</text>
+            <text class="loop-label" x="160" y="304" text-anchor="middle">Tag version</text>
+            <text class="loop-label" x="12" y="226" text-anchor="start">Compare</text>
+            <text class="loop-label" x="12" y="118" text-anchor="start">Drift</text>
+            <text class="hub" x="160" y="162" text-anchor="middle">company-os</text>
+            <text class="hub-sub" x="160" y="178" text-anchor="middle">versioned setup</text>
+            <circle class="token loop-token" r="5" cx="0" cy="0"/>
+          </svg>
           <p class="captions loop-captions">
             <span>A weekly audit looks at incidents, cost, speed and drift.</span>
             <span>It may only open a pull request. It never pushes to main.</span>
@@ -733,7 +834,7 @@
             <span>A drift check diffs the repo against live bot config.</span>
             <span class="rest">Weekly audit opens a pull request; review, tag, compare or roll back, then check for drift. The repo has not been created.</span>
           </p>
-          <p class="note">Locked in: a separate company-os repo. It has not been created yet. Schema and dashboards for telemetry would live there too.</p>
+          <p class="note">Locked in: a separate company-os repo. It has not been created yet. Schema, dashboards and split playbooks would live there too.</p>
         </div>
       </div>
     </section>
@@ -741,7 +842,7 @@
     <section>
       <h2>Decisions, 3 Dec 2026</h2>
       <div class="decisions">
-        <div class="card">
+        <div class="card locked">
           <h3>Locked in</h3>
           <ul>
             <li>Separate company-os repo for bot configs and guardrails</li>
@@ -755,12 +856,18 @@
           </ul>
         </div>
         <div class="card proposed">
+          <h3>Recommended, not decided</h3>
+          <ul>
+            <li>Start with five live bots; Payments and Growth stay as playbooks until a split and your yes</li>
+            <li>A company Claude subscription for Claude Code, run off the shared box, preferably through GitHub Actions</li>
+          </ul>
+        </div>
+        <div class="card proposed">
           <h3>Proposed</h3>
           <ul>
             <li>An append-only action ledger, with metrics and tripwires, starting as a JSONL file we own</li>
-            <li>The chief of staff routes inbound bugs, complaints and ideas to scope owners</li>
+            <li>The chief of staff routes inbound bugs, complaints and ideas</li>
             <li>A bot-builder role drafts charters and audits usage waste; creating a bot still needs your yes</li>
-            <li>Scope bots plan and review; cloud agents do the heavy work in parallel</li>
             <li>If you can't undo it in under a minute, park it and ask</li>
             <li>A weekly self-report from each bot, plus a QA spot-check of one output per routine</li>
           </ul>
@@ -770,9 +877,10 @@
 
     <section>
       <h2>Next</h2>
-      <p class="next">Planning only. No repo, account, ledger or routine has been created, and nothing has been spent. Paid accounts, the company-os repo, any telemetry store and these intake practices wait for your go-ahead. A second person comes later, before real customer data.</p>
+      <p class="next">Planning only. No repo, account, ledger, subscription or routine has been created, and nothing has been spent. Paid accounts, the company-os repo, the Claude subscription and any telemetry store wait for your go-ahead. A second person comes later, before real customer data.</p>
     </section>
     <footer>Summary of the plan as of 3 Dec 2026, America/Tegucigalpa.</footer>
   </main>
+  </div>
 </body>
 </html>
