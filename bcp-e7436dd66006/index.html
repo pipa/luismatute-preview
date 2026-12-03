@@ -577,21 +577,21 @@
       <h2>Start with five. Grow by splits.</h2>
       <div class="roles">
         <div class="role"><div><strong>Chief of staff</strong><span>Routes your work and runs the queue. Does not write app code or message clients.</span></div><div class="from">inspired by today’s Eddie</div></div>
-        <div class="role"><div><strong>Product &amp; Client</strong><span>Decides what to build and why, and is the client liaison: updates, texts, and in-roadmap scope. Does not write code, set prices, or sign contracts.</span></div><div class="from">inspired by today’s Muse</div></div>
+        <div class="role"><div><strong>Product &amp; Client</strong><span>Decides what to build and why, and talks with the client only about the product: bugs, new features, questions and ideas. Does not discuss our platform pricing, company-confidential items, or sensitive internal talks, and does not write code.</span></div><div class="from">inspired by today’s Muse</div></div>
         <div class="role"><div><strong>Platform</strong><span>SRE plus DevOps: uptime, incidents, monitoring, deploys, security, and merges. Does not write product features.</span></div><div class="from">inspired by today’s Eddie</div></div>
         <div class="role"><div><strong>QA / Governance</strong><span>QA tests every change. Governance is the rules referee: permissions, budgets, the weekly audit, and bot lifecycle. Does not write app code or approve changes to its own role.</span></div><div class="from">inspired by today’s Sentinel</div></div>
-        <div class="role"><div><strong>Eng</strong><span>Builds what Product &amp; Client specs, using Claude Code. Does not decide what to build, or merge its own work.</span></div><div class="from">inspired by today’s Pixel and Kernel</div></div>
+        <div class="role"><div><strong>Developer</strong><span>Builds what Product &amp; Client specs, using Claude Code. Does not decide what to build, or merge its own work.</span></div><div class="from">inspired by today’s Pixel and Kernel</div></div>
         <div class="role later"><div><strong>Payments</strong><span>Money and invoices. Starts as a playbook the Chief of staff follows, and becomes a bot only when the audit shows enough work and you say yes.</span></div><div class="from">later</div></div>
         <div class="role later"><div><strong>Growth</strong><span>Marketing and getting clients. Same path: a Chief of staff playbook until a split, with your yes. Client liaison sits with Product &amp; Client, not here.</span></div><div class="from">later</div></div>
       </div>
-      <p class="note">Brand-new bots in the company workspace, built from scratch. Outbound client messages wait until you grant Product &amp; Client that channel, and every send is logged. Today’s five stay on the personal account. Recommended, not decided.</p>
+      <p class="note">Brand-new bots in the company workspace, built from scratch. The client channel is still open: WhatsApp via the Grok Bot WhatsApp Business connector, or email first. Every client message is logged, and any cost needs your go-ahead. Today’s five stay on the personal account. Recommended, not decided.</p>
     </section>
 
     <section>
       <h2>How the team grows</h2>
       <div class="panel dark">
         <div class="panel-body">
-          <svg viewBox="0 0 340 360" role="img" aria-label="Five live bots start the company. A weekly audit watches load. When a bot is overloaded, and after your yes, Payments can split from Eng and Growth can split from the chief of staff. Until then both are playbooks the chief of staff follows.">
+          <svg viewBox="0 0 340 360" role="img" aria-label="Five live bots start the company. A weekly audit watches load. When a bot is overloaded, and after your yes, Payments can split from Developer and Growth can split from the chief of staff. Until then both are playbooks the chief of staff follows.">
             <rect class="node gn gn1" x="90" y="8" width="160" height="36"/>
             <text class="label" x="170" y="31" text-anchor="middle">Weekly audit</text>
             <path class="track" d="M170 44 V64"/>
@@ -605,7 +605,7 @@
             <rect class="node gn gn2" x="16" y="214" width="152" height="40"/>
             <text class="label" x="92" y="239" text-anchor="middle">QA / Governance</text>
             <rect class="node gn gn3" x="16" y="264" width="152" height="40"/>
-            <text class="label" x="92" y="283" text-anchor="middle">Eng</text>
+            <text class="label" x="92" y="283" text-anchor="middle">Developer</text>
             <text class="sub" x="92" y="297" text-anchor="middle">builds the slice</text>
             <path class="split-line line-gro" d="M168 84 H196"/>
             <rect class="node later-gro" x="188" y="64" width="136" height="40"/>
@@ -619,7 +619,7 @@
           <p class="captions grow-captions">
             <span>Start with five live bots. Every other scope is a playbook.</span>
             <span>The weekly audit watches load and wasted usage.</span>
-            <span>When Eng is doing two jobs, QA drafts a split as a pull request.</span>
+            <span>When Developer is doing two jobs, QA drafts a split as a pull request.</span>
             <span>After your yes, Payments becomes its own bot.</span>
             <span>The same happens for Growth, when that work is real.</span>
             <span>Until then, the Chief of staff follows those playbooks. No new bot without your yes.</span>
@@ -854,13 +854,15 @@
             <li>No separate dr eggbot; QA/Governance owns bot lifecycle</li>
             <li>Company bots are built from scratch in the company workspace; today’s five stay on the personal account</li>
             <li>A rules and learnings review runs before anything goes into company-os</li>
-            <li>The builder is named Eng; Platform is SRE plus DevOps; Product &amp; Client is the client liaison</li>
+            <li>The builder is named Developer; Platform keeps its name as SRE plus DevOps; Product &amp; Client is the client liaison</li>
+            <li>Product &amp; Client may discuss only product matters with clients: bugs, new features, questions and ideas — not our platform pricing, company-confidential items, or sensitive internal discussions</li>
           </ul>
         </div>
         <div class="card open">
           <h3>Still open</h3>
           <ul>
             <li>Bots earn autonomy step by step, with a human-only list</li>
+            <li>The client channel: WhatsApp via the Grok Bot WhatsApp Business connector (plugin 75770130, direct Meta Cloud API, no middleman fee; a dedicated number, never a personal WhatsApp), or email first, with a possible path of email while testing and then a dedicated WhatsApp Business number. Inbound needs a webhook routine. Meta’s public rates for Honduras (Rest of LatAm, from 1 Oct 2026): service replies in the 24-hour window are free for the first 1,000 a month per number, then $0.0113; utility templates $0.0113; marketing $0.074; inbound is free. One-offs are a dedicated number and Meta business verification. Every client message would be logged in the ledger, and any cost needs your go-ahead</li>
           </ul>
         </div>
         <div class="card proposed">
