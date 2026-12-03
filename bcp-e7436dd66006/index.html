@@ -28,6 +28,7 @@
       --climb: 14s;
       --loop: 15s;
       --tel: 14s;
+      --in: 14s;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--white); color: var(--ink); }
@@ -144,6 +145,17 @@
       0%, 16.2% { opacity: 1; }
       16.7%, 100% { opacity: 0; }
     }
+    .in-captions span:not(.rest) { animation: cap-in var(--in) linear infinite; }
+    .in-captions span:nth-child(1) { animation-delay: 0s; }
+    .in-captions span:nth-child(2) { animation-delay: calc(var(--in) * 2 / 12); }
+    .in-captions span:nth-child(3) { animation-delay: calc(var(--in) * 4 / 12); }
+    .in-captions span:nth-child(4) { animation-delay: calc(var(--in) * 6 / 12); }
+    .in-captions span:nth-child(5) { animation-delay: calc(var(--in) * 8 / 12); }
+    .in-captions span:nth-child(6) { animation-delay: calc(var(--in) * 10 / 12); }
+    @keyframes cap-in {
+      0%, 16.2% { opacity: 1; }
+      16.7%, 100% { opacity: 0; }
+    }
     svg { display: block; width: 100%; height: auto; }
     .node { fill: var(--d4); stroke: #3a4a42; stroke-width: 1.5; }
     .node-on { stroke: var(--a); animation: node-on var(--flow) linear infinite; }
@@ -165,6 +177,17 @@
     .tn5 { animation-delay: calc(var(--tel) * 8 / 12); }
     .tn6 { animation-delay: calc(var(--tel) * 10 / 12); }
     @keyframes tel-on {
+      0%, 16.2% { stroke: var(--a); fill: #1a120f; }
+      16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
+    }
+    .in { animation: in-on var(--in) linear infinite; }
+    .in1 { animation-delay: 0s; }
+    .in2 { animation-delay: calc(var(--in) * 2 / 12); }
+    .in3 { animation-delay: calc(var(--in) * 4 / 12); }
+    .in4 { animation-delay: calc(var(--in) * 6 / 12); }
+    .in5 { animation-delay: calc(var(--in) * 8 / 12); }
+    .in6 { animation-delay: calc(var(--in) * 10 / 12); }
+    @keyframes in-on {
       0%, 16.2% { stroke: var(--a); fill: #1a120f; }
       16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
     }
@@ -204,6 +227,45 @@
       80%, 84% { offset-distance: 82%; }
       100% { offset-distance: 100%; }
     }
+    .in-token {
+      offset-path: path("M 170 26 V 90 V 150 V 218 V 280 H 85 V 350 H 255");
+      animation: in-travel var(--in) linear infinite;
+    }
+    @keyframes in-travel {
+      0% { offset-distance: 0%; }
+      14%, 16% { offset-distance: 8%; }
+      30%, 33% { offset-distance: 24%; }
+      46%, 49% { offset-distance: 42%; }
+      62%, 66% { offset-distance: 58%; }
+      80%, 84% { offset-distance: 78%; }
+      100% { offset-distance: 100%; }
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .split div {
+      border: var(--rule) solid #3a4a42;
+      padding: 10px 10px 11px;
+    }
+    .split b {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .split span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--steel);
+      line-height: 1.3;
+    }
+    .panel.dark .split b { color: var(--chalk); }
+    .split .park { border-color: var(--a); }
+    .split .park b { color: var(--a); }
     .roles { display: grid; gap: 0; border-top: var(--rule) solid var(--ink); }
     .role {
       display: grid;
@@ -381,12 +443,12 @@
     footer { color: var(--steel-ink); font-size: 0.75rem; margin-top: 8px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .token, .node-on, .tn, .incident, .tick-on,
+      .token, .node-on, .tn, .in, .incident, .tick-on,
       .r0, .r1, .r2, .r3, .r0::before, .r1::before, .r2::before, .r3::before,
-      .flow-captions span, .climb-captions span, .loop-captions span, .tel-captions span {
+      .flow-captions span, .climb-captions span, .loop-captions span, .tel-captions span, .in-captions span {
         animation: none !important;
       }
-      .node-on, .tn { stroke: #3a4a42; fill: var(--d4); }
+      .node-on, .tn, .in { stroke: #3a4a42; fill: var(--d4); }
       .token { opacity: 0; }
       .incident { display: none; }
       .captions span { opacity: 0; position: absolute; }
@@ -444,10 +506,10 @@
     <section>
       <h2>The team, by scope</h2>
       <div class="roles">
-        <div class="role"><div><strong>Chief of staff</strong><span> — priorities, digest, queue</span></div><div class="from">from Eddie</div></div>
+        <div class="role"><div><strong>Chief of staff</strong><span> — priorities, digest, intake</span></div><div class="from">from Eddie</div></div>
         <div class="role"><div><strong>Product</strong><span> — specs, prototypes, UX</span></div><div class="from">from Muse</div></div>
         <div class="role"><div><strong>Platform</strong><span> — CI, infra, ship, monitoring</span></div><div class="from">from Eddie</div></div>
-        <div class="role"><div><strong>QA / Governance</strong><span> — tests, review, audit</span></div><div class="from">from Sentinel</div></div>
+        <div class="role"><div><strong>QA / Governance</strong><span> — tests, review, bot-builder, spot-check</span></div><div class="from">from Sentinel</div></div>
         <div class="role"><div><strong>Ordering and Storefront</strong><span> — menu, cart, checkout</span></div><div class="from">from Pixel</div></div>
         <div class="role"><div><strong>Store operations</strong><span> — staff board, till, kitchen</span></div><div class="from">from Kernel</div></div>
         <div class="role"><div><strong>Payments and Accounting</strong><span> — invoices, money module</span></div><div class="from">new</div></div>
@@ -482,10 +544,77 @@
             <span class="chip">Legal and contracts</span>
             <span class="chip">Deleting data</span>
             <span class="chip">New bots or people</span>
+            <span class="chip">Sign-ups</span>
             <span class="chip">Pricing</span>
-            <span class="chip">Public posts off-template</span>
+            <span class="chip">Public posts and external sends</span>
             <span class="chip">Breach notice</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Intake and the one-minute rule</h2>
+      <div class="panel dark">
+        <div class="panel-body">
+          <svg viewBox="0 0 340 390" role="img" aria-label="Bugs, complaints and ideas come in from monitoring, support and X. The chief of staff routes each one to a scope bot, which plans the work and runs cloud agents in parallel. They return a pull request with proof. Reversible work is logged; anything you cannot undo in under a minute is parked for you.">
+            <path class="track" d="M64 44 V70 H170"/>
+            <path class="track" d="M170 44 V70"/>
+            <path class="track" d="M276 44 V70 H170"/>
+            <path class="track" d="M170 110 V130"/>
+            <path class="track" d="M170 170 V200"/>
+            <path class="track" d="M64 200 H276"/>
+            <path class="track" d="M170 236 V260"/>
+            <path class="track" d="M170 300 V330"/>
+            <path class="track" d="M85 330 H255"/>
+            <rect class="node in in1" x="16" y="8" width="96" height="36"/>
+            <text class="label" x="64" y="31" text-anchor="middle">Monitor</text>
+            <rect class="node in in1" x="122" y="8" width="96" height="36"/>
+            <text class="label" x="170" y="31" text-anchor="middle">Support</text>
+            <rect class="node in in1" x="228" y="8" width="96" height="36"/>
+            <text class="label" x="276" y="31" text-anchor="middle">X</text>
+            <rect class="node in in2" x="90" y="70" width="160" height="40"/>
+            <text class="label" x="170" y="95" text-anchor="middle">Chief of staff</text>
+            <rect class="node in in3" x="90" y="130" width="160" height="40"/>
+            <text class="label" x="170" y="149" text-anchor="middle">Scope bot</text>
+            <text class="sub" x="170" y="163" text-anchor="middle">plans and reviews</text>
+            <rect class="node in in4" x="16" y="200" width="96" height="36"/>
+            <text class="label" x="64" y="223" text-anchor="middle">Agent</text>
+            <rect class="node in in4" x="122" y="200" width="96" height="36"/>
+            <text class="label" x="170" y="223" text-anchor="middle">Agent</text>
+            <rect class="node in in4" x="228" y="200" width="96" height="36"/>
+            <text class="label" x="276" y="223" text-anchor="middle">Agent</text>
+            <rect class="node in in5" x="90" y="260" width="160" height="40"/>
+            <text class="label" x="170" y="279" text-anchor="middle">PR with proof</text>
+            <text class="sub" x="170" y="293" text-anchor="middle">screenshots and video</text>
+            <rect class="node in in6" x="16" y="330" width="138" height="40"/>
+            <text class="label" x="85" y="349" text-anchor="middle">Do and log</text>
+            <text class="sub" x="85" y="363" text-anchor="middle">under a minute</text>
+            <rect class="node in in6" x="186" y="330" width="138" height="40"/>
+            <text class="label" x="255" y="349" text-anchor="middle">Park and ask</text>
+            <text class="sub" x="255" y="363" text-anchor="middle">cannot undo fast</text>
+            <circle class="token in-token" r="5" cx="0" cy="0"/>
+          </svg>
+          <p class="captions in-captions">
+            <span>Routines pull in bugs, complaints and ideas.</span>
+            <span>The chief of staff routes each one to its scope owner.</span>
+            <span>The scope bot plans and reviews. Cloud agents do the heavy coding in parallel.</span>
+            <span>They come back with a pull request, screenshots and video.</span>
+            <span>If you can undo it in under a minute, it is done and logged.</span>
+            <span>If you cannot, it is parked for you. Sends, money, posts, deletes and sign-ups always wait.</span>
+            <span class="rest">The chief of staff routes inbound work. Scope bots plan and review, and cloud agents build in parallel. If you cannot undo it in under a minute, it is parked. Proposed, not built.</span>
+          </p>
+          <div class="split">
+            <div>
+              <b>Do and log</b>
+              <span>Reversible L2 work is done, written to the ledger, and reported.</span>
+            </div>
+            <div class="park">
+              <b>Park and ask</b>
+              <span>Sends, money, public posts, deletes and sign-ups always wait for you.</span>
+            </div>
+          </div>
+          <p class="note">A bot-builder role, held by QA or the chief of staff, drafts new charters and audits usage waste. Creating a bot still needs your yes. Each week every bot self-reports, and QA spot-checks one output per routine, because a bot grading itself has a blind spot. Inspired by a secondhand recap, not copied as a headcount.</p>
         </div>
       </div>
     </section>
@@ -629,6 +758,11 @@
           <h3>Proposed</h3>
           <ul>
             <li>An append-only action ledger, with metrics and tripwires, starting as a JSONL file we own</li>
+            <li>The chief of staff routes inbound bugs, complaints and ideas to scope owners</li>
+            <li>A bot-builder role drafts charters and audits usage waste; creating a bot still needs your yes</li>
+            <li>Scope bots plan and review; cloud agents do the heavy work in parallel</li>
+            <li>If you can't undo it in under a minute, park it and ask</li>
+            <li>A weekly self-report from each bot, plus a QA spot-check of one output per routine</li>
           </ul>
         </div>
       </div>
@@ -636,7 +770,7 @@
 
     <section>
       <h2>Next</h2>
-      <p class="next">Planning only. No repo, account, ledger or routine has been created, and nothing has been spent. Paid accounts, the company-os repo and any telemetry store wait for your go-ahead. A second person comes later, before real customer data.</p>
+      <p class="next">Planning only. No repo, account, ledger or routine has been created, and nothing has been spent. Paid accounts, the company-os repo, any telemetry store and these intake practices wait for your go-ahead. A second person comes later, before real customer data.</p>
     </section>
     <footer>Summary of the plan as of 3 Dec 2026, America/Tegucigalpa.</footer>
   </main>
