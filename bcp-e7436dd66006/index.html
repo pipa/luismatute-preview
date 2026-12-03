@@ -576,36 +576,37 @@
     <section>
       <h2>Start with five. Grow by splits.</h2>
       <div class="roles">
-        <div class="role"><div><strong>Chief of staff</strong><span>One front door: intake, digest, usage</span></div><div class="from">inspired by today’s Eddie</div></div>
-        <div class="role"><div><strong>Product</strong><span>Specs, prototypes, UX sign-off</span></div><div class="from">inspired by today’s Muse</div></div>
-        <div class="role"><div><strong>Platform</strong><span>CI, infra, incidents, security</span></div><div class="from">inspired by today’s Eddie</div></div>
-        <div class="role"><div><strong>QA / Governance</strong><span>Tests, review, bot lifecycle, spot-check</span></div><div class="from">inspired by today’s Sentinel</div></div>
-        <div class="role"><div><strong>Product engineer</strong><span>Full-stack slice, via Claude Code</span></div><div class="from">inspired by today’s Pixel and Kernel</div></div>
-        <div class="role later"><div><strong>Payments</strong><span>Money module and invoices, after a split</span></div><div class="from">later</div></div>
-        <div class="role later"><div><strong>Growth</strong><span>Onboarding and support, after a split</span></div><div class="from">later</div></div>
+        <div class="role"><div><strong>Chief of staff</strong><span>Routes your work and runs the queue. Does not write app code or message clients.</span></div><div class="from">inspired by today’s Eddie</div></div>
+        <div class="role"><div><strong>Product &amp; Client</strong><span>Decides what to build and why, and is the client liaison: updates, texts, and in-roadmap scope. Does not write code, set prices, or sign contracts.</span></div><div class="from">inspired by today’s Muse</div></div>
+        <div class="role"><div><strong>Platform</strong><span>SRE plus DevOps: uptime, incidents, monitoring, deploys, security, and merges. Does not write product features.</span></div><div class="from">inspired by today’s Eddie</div></div>
+        <div class="role"><div><strong>QA / Governance</strong><span>QA tests every change. Governance is the rules referee: permissions, budgets, the weekly audit, and bot lifecycle. Does not write app code or approve changes to its own role.</span></div><div class="from">inspired by today’s Sentinel</div></div>
+        <div class="role"><div><strong>Eng</strong><span>Builds what Product &amp; Client specs, using Claude Code. Does not decide what to build, or merge its own work.</span></div><div class="from">inspired by today’s Pixel and Kernel</div></div>
+        <div class="role later"><div><strong>Payments</strong><span>Money and invoices. Starts as a playbook the Chief of staff follows, and becomes a bot only when the audit shows enough work and you say yes.</span></div><div class="from">later</div></div>
+        <div class="role later"><div><strong>Growth</strong><span>Marketing and getting clients. Same path: a Chief of staff playbook until a split, with your yes. Client liaison sits with Product &amp; Client, not here.</span></div><div class="from">later</div></div>
       </div>
-      <p class="note">Brand-new bots in the company workspace, built from scratch. Each charter comes from company-os. Only reviewed lessons carry over. Today’s five stay on the personal account. Recommended, not decided.</p>
+      <p class="note">Brand-new bots in the company workspace, built from scratch. Outbound client messages wait until you grant Product &amp; Client that channel, and every send is logged. Today’s five stay on the personal account. Recommended, not decided.</p>
     </section>
 
     <section>
       <h2>How the team grows</h2>
       <div class="panel dark">
         <div class="panel-body">
-          <svg viewBox="0 0 340 360" role="img" aria-label="Five live bots start the company. A weekly audit watches load. When a bot is overloaded, and after your yes, Payments splits from the product engineer and Growth splits from the chief of staff.">
+          <svg viewBox="0 0 340 360" role="img" aria-label="Five live bots start the company. A weekly audit watches load. When a bot is overloaded, and after your yes, Payments can split from Eng and Growth can split from the chief of staff. Until then both are playbooks the chief of staff follows.">
             <rect class="node gn gn1" x="90" y="8" width="160" height="36"/>
             <text class="label" x="170" y="31" text-anchor="middle">Weekly audit</text>
             <path class="track" d="M170 44 V64"/>
             <rect class="node gn gn2" x="16" y="64" width="152" height="40"/>
             <text class="label" x="92" y="89" text-anchor="middle">Chief of staff</text>
             <rect class="node gn gn2" x="16" y="114" width="152" height="40"/>
-            <text class="label" x="92" y="139" text-anchor="middle">Product</text>
+            <text class="label" x="92" y="131" text-anchor="middle">Product &amp;</text>
+            <text class="label" x="92" y="147" text-anchor="middle">Client</text>
             <rect class="node gn gn2" x="16" y="164" width="152" height="40"/>
             <text class="label" x="92" y="189" text-anchor="middle">Platform</text>
             <rect class="node gn gn2" x="16" y="214" width="152" height="40"/>
             <text class="label" x="92" y="239" text-anchor="middle">QA / Governance</text>
             <rect class="node gn gn3" x="16" y="264" width="152" height="40"/>
-            <text class="label" x="92" y="283" text-anchor="middle">Product engineer</text>
-            <text class="sub" x="92" y="297" text-anchor="middle">ordering, store, payments</text>
+            <text class="label" x="92" y="283" text-anchor="middle">Eng</text>
+            <text class="sub" x="92" y="297" text-anchor="middle">builds the slice</text>
             <path class="split-line line-gro" d="M168 84 H196"/>
             <rect class="node later-gro" x="188" y="64" width="136" height="40"/>
             <text class="label" x="256" y="83" text-anchor="middle">Growth</text>
@@ -618,11 +619,11 @@
           <p class="captions grow-captions">
             <span>Start with five live bots. Every other scope is a playbook.</span>
             <span>The weekly audit watches load and wasted usage.</span>
-            <span>When the product engineer is doing two jobs, the bot-builder drafts a split.</span>
+            <span>When Eng is doing two jobs, QA drafts a split as a pull request.</span>
             <span>After your yes, Payments becomes its own bot.</span>
             <span>The same happens for Growth, when that work is real.</span>
-            <span>No new bot without a trigger and your yes.</span>
-            <span class="rest">Five live bots. Payments and Growth split off only when the audit shows overload, and only with your yes. Recommended, not decided.</span>
+            <span>Until then, the Chief of staff follows those playbooks. No new bot without your yes.</span>
+            <span class="rest">Five live bots. Growth and Payments start as Chief of staff playbooks, and become bots only when the audit shows enough work, with your yes. Recommended, not decided.</span>
           </p>
           <p class="note">No separate dr eggbot. QA/Governance owns create, split, update and retire, as a pull request with reasons and usage data. Creating or deleting a bot always needs your yes. Small playbook updates can go through after a clean audit record. QA never approves changes to its own role.</p>
         </div>
@@ -853,6 +854,7 @@
             <li>No separate dr eggbot; QA/Governance owns bot lifecycle</li>
             <li>Company bots are built from scratch in the company workspace; today’s five stay on the personal account</li>
             <li>A rules and learnings review runs before anything goes into company-os</li>
+            <li>The builder is named Eng; Platform is SRE plus DevOps; Product &amp; Client is the client liaison</li>
           </ul>
         </div>
         <div class="card open">
@@ -864,7 +866,7 @@
         <div class="card proposed">
           <h3>Recommended, not decided</h3>
           <ul>
-            <li>Start with five live bots; Payments and Growth stay as playbooks until a split and your yes</li>
+            <li>Start with five live bots; Growth and Payments stay as Chief of staff playbooks until a split and your yes</li>
             <li>A company Claude subscription for Claude Code, run off the shared box, preferably through GitHub Actions</li>
           </ul>
         </div>
