@@ -15,21 +15,19 @@
       --steel-ink: #6b746f;
       --a: #ff4d2e;
       --a-ink: #d93a1c;
-      --d2: #445c4e;
       --d3: #1c2a23;
       --d4: #0a0f0c;
       --have: #1c2a23;
       --partial: #6b746f;
       --missing: #d93a1c;
       --sans: "Martian Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-      --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-move: cubic-bezier(0.76, 0, 0.24, 1);
       --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
       --gutter: 20px;
       --rule: 1px;
       --flow: 14s;
       --climb: 14s;
       --loop: 15s;
+      --tel: 14s;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; background: var(--white); color: var(--ink); }
@@ -44,53 +42,54 @@
       width: min(100%, 40rem);
       margin: 0 auto;
       padding: 20px var(--gutter) 64px;
-      padding-top: max(20px, env(safe-area-inset-top));
-      padding-bottom: max(64px, env(safe-area-inset-bottom));
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(72px, env(safe-area-inset-bottom));
+    }
+    .kicker {
+      display: inline-block;
+      border: var(--rule) solid var(--ink);
+      font-size: 0.6875rem;
+      font-weight: 560;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      margin: 0 0 14px;
     }
     h1 {
-      font-size: clamp(2rem, 9vw, 2.75rem);
+      font-size: clamp(2rem, 9vw, 2.85rem);
       font-weight: 820;
-      font-stretch: 125%;
-      letter-spacing: -0.025em;
-      line-height: 0.95;
-      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      margin: 0 0 14px;
     }
     h2 {
-      font-size: 0.8125rem;
-      font-weight: 560;
-      letter-spacing: 0.01em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       line-height: 1.3;
       color: var(--steel-ink);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
     p { margin: 0; }
     .goal {
       font-size: 1.125rem;
       font-weight: 560;
       letter-spacing: -0.02em;
-      line-height: 1.3;
+      line-height: 1.28;
       margin: 0 0 8px;
     }
     .lede {
       color: var(--steel-ink);
       font-size: 0.9375rem;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
-    section { margin: 0 0 36px; }
-    .panel {
-      border: var(--rule) solid var(--ink);
-      background: var(--white);
-    }
-    .panel.dark {
-      background: var(--d4);
-      color: var(--chalk);
-      border-color: var(--d4);
-    }
-    .panel-body { padding: 14px 14px 16px; }
+    section { margin: 0 0 40px; }
+    .panel { border: var(--rule) solid var(--ink); background: var(--white); }
+    .panel.dark { background: var(--d4); color: var(--chalk); border-color: var(--d4); }
+    .panel-body { padding: 16px 14px 18px; }
     .captions {
       position: relative;
       min-height: 2.7em;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.9375rem;
       font-weight: 500;
       line-height: 1.35;
@@ -134,12 +133,20 @@
       0%, 15.5% { opacity: 1; }
       16.7%, 100% { opacity: 0; }
     }
+    .tel-captions span:not(.rest) { animation: cap-tel var(--tel) linear infinite; }
+    .tel-captions span:nth-child(1) { animation-delay: 0s; }
+    .tel-captions span:nth-child(2) { animation-delay: calc(var(--tel) * 2 / 12); }
+    .tel-captions span:nth-child(3) { animation-delay: calc(var(--tel) * 4 / 12); }
+    .tel-captions span:nth-child(4) { animation-delay: calc(var(--tel) * 6 / 12); }
+    .tel-captions span:nth-child(5) { animation-delay: calc(var(--tel) * 8 / 12); }
+    .tel-captions span:nth-child(6) { animation-delay: calc(var(--tel) * 10 / 12); }
+    @keyframes cap-tel {
+      0%, 16.2% { opacity: 1; }
+      16.7%, 100% { opacity: 0; }
+    }
     svg { display: block; width: 100%; height: auto; }
     .node { fill: var(--d4); stroke: #3a4a42; stroke-width: 1.5; }
-    .node-on {
-      stroke: var(--a);
-      animation: node-on var(--flow) linear infinite;
-    }
+    .node-on { stroke: var(--a); animation: node-on var(--flow) linear infinite; }
     .n1 { animation-delay: 0s; }
     .n2 { animation-delay: calc(var(--flow) * 2 / 12); }
     .n3 { animation-delay: calc(var(--flow) * 4 / 12); }
@@ -150,17 +157,25 @@
       0%, 16.2% { stroke: var(--a); fill: #1a120f; }
       16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
     }
+    .tn { animation: tel-on var(--tel) linear infinite; }
+    .tn1 { animation-delay: 0s; }
+    .tn2 { animation-delay: calc(var(--tel) * 2 / 12); }
+    .tn3 { animation-delay: calc(var(--tel) * 4 / 12); }
+    .tn4 { animation-delay: calc(var(--tel) * 6 / 12); }
+    .tn5 { animation-delay: calc(var(--tel) * 8 / 12); }
+    .tn6 { animation-delay: calc(var(--tel) * 10 / 12); }
+    @keyframes tel-on {
+      0%, 16.2% { stroke: var(--a); fill: #1a120f; }
+      16.7%, 100% { stroke: #3a4a42; fill: var(--d4); }
+    }
     .label { fill: var(--chalk); font-family: var(--sans); font-size: 12px; font-weight: 560; }
     .sub { fill: var(--steel); font-family: var(--sans); font-size: 10px; font-weight: 450; }
     .track { fill: none; stroke: #3a4a42; stroke-width: 1.5; }
     .return { fill: none; stroke: #3a4a42; stroke-width: 1.5; stroke-dasharray: 4 4; }
-    .token {
-      fill: var(--a);
-      offset-rotate: 0deg;
-      animation: travel var(--flow) linear infinite;
-    }
+    .token { fill: var(--a); offset-rotate: 0deg; }
     .flow-token {
       offset-path: path("M 170 28 V 86 V 156 V 226 V 296 V 366 H 36 V 86 H 170");
+      animation: travel var(--flow) linear infinite;
     }
     @keyframes travel {
       0% { offset-distance: 0%; }
@@ -176,12 +191,25 @@
       82% { offset-distance: 68%; }
       100% { offset-distance: 100%; }
     }
+    .tel-token {
+      offset-path: path("M 170 28 V 100 H 85 V 206 H 255 V 266 V 326 H 85 V 306");
+      animation: tel-travel var(--tel) linear infinite;
+    }
+    @keyframes tel-travel {
+      0% { offset-distance: 0%; }
+      14%, 16% { offset-distance: 10%; }
+      30%, 33% { offset-distance: 28%; }
+      46%, 49% { offset-distance: 46%; }
+      62%, 66% { offset-distance: 62%; }
+      80%, 84% { offset-distance: 82%; }
+      100% { offset-distance: 100%; }
+    }
     .roles { display: grid; gap: 0; border-top: var(--rule) solid var(--ink); }
     .role {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 8px 12px;
-      padding: 10px 0;
+      gap: 6px 12px;
+      padding: 11px 0;
       border-bottom: var(--rule) solid var(--chalk);
     }
     .role strong { font-weight: 650; letter-spacing: -0.02em; }
@@ -210,12 +238,11 @@
     }
     .rung b { display: block; font-size: 0.8125rem; font-weight: 700; letter-spacing: -0.02em; }
     .rung span { display: block; color: var(--steel-ink); font-size: 0.8125rem; margin-top: 2px; }
-    .rung { animation: none; }
-    .rung::before { animation: none; }
-    .r0, .r0::before { animation-name: on-l0; animation-duration: var(--climb); animation-timing-function: linear; animation-iteration-count: infinite; }
-    .r1, .r1::before { animation-name: on-l1; animation-duration: var(--climb); animation-timing-function: linear; animation-iteration-count: infinite; }
-    .r2, .r2::before { animation-name: on-l2; animation-duration: var(--climb); animation-timing-function: linear; animation-iteration-count: infinite; }
-    .r3, .r3::before { animation-name: on-l3; animation-duration: var(--climb); animation-timing-function: linear; animation-iteration-count: infinite; }
+    .r0, .r0::before, .r1, .r1::before, .r2, .r2::before, .r3, .r3::before {
+      animation-duration: var(--climb);
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
     .r0 { animation-name: border-l0; }
     .r1 { animation-name: border-l1; }
     .r2 { animation-name: border-l2; }
@@ -261,7 +288,6 @@
       color: var(--a-ink);
       font-size: 0.75rem;
       font-weight: 650;
-      letter-spacing: 0.02em;
       margin-top: 8px;
       animation: inc var(--climb) linear infinite;
     }
@@ -282,17 +308,12 @@
     .chip.have { border-color: var(--have); color: var(--have); }
     .chip.partial { border-color: var(--partial); color: var(--partial); }
     .chip.missing { border-color: var(--missing); color: var(--missing); }
-    .chip.key { border-color: var(--steel); color: var(--steel-ink); }
     .groups { display: grid; gap: 14px; }
-    .loop-wrap { position: relative; }
     .loop-token {
       offset-path: path("M 160 60 A 108 108 0 1 1 159.99 60");
       animation: orbit var(--loop) linear infinite;
     }
-    @keyframes orbit {
-      0% { offset-distance: 0%; }
-      100% { offset-distance: 100%; }
-    }
+    @keyframes orbit { to { offset-distance: 100%; } }
     .tick { fill: #c9d6cd; }
     .tick-on { animation: tick-on var(--loop) linear infinite; }
     .t1 { animation-delay: 0s; }
@@ -308,6 +329,14 @@
     .loop-label { fill: var(--ink); font-family: var(--sans); font-size: 11px; font-weight: 600; }
     .hub { fill: var(--ink); font-family: var(--sans); font-size: 11px; font-weight: 650; }
     .hub-sub { fill: var(--steel-ink); font-family: var(--sans); font-size: 9px; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .metric {
+      border: var(--rule) solid var(--chalk);
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      font-weight: 560;
+      letter-spacing: -0.01em;
+    }
     .decisions { display: grid; gap: 10px; }
     @media (min-width: 520px) {
       .decisions { grid-template-columns: 1fr 1fr; }
@@ -336,26 +365,28 @@
       height: 8px;
       background: var(--a);
     }
-    .card.open li::before { background: transparent; border: var(--rule) solid var(--ink); width: 7px; height: 7px; }
+    .card.open li::before, .card.proposed li::before {
+      background: transparent;
+      border: var(--rule) solid var(--ink);
+      width: 7px;
+      height: 7px;
+    }
+    .card.proposed { border-style: dashed; }
     .next {
       border-top: var(--rule) solid var(--ink);
       padding-top: 16px;
       color: var(--steel-ink);
       font-size: 0.875rem;
     }
-    footer {
-      color: var(--steel-ink);
-      font-size: 0.75rem;
-      margin-top: 8px;
-    }
+    footer { color: var(--steel-ink); font-size: 0.75rem; margin-top: 8px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .token, .node-on, .incident, .tick-on,
+      .token, .node-on, .tn, .incident, .tick-on,
       .r0, .r1, .r2, .r3, .r0::before, .r1::before, .r2::before, .r3::before,
-      .flow-captions span, .climb-captions span, .loop-captions span {
+      .flow-captions span, .climb-captions span, .loop-captions span, .tel-captions span {
         animation: none !important;
       }
-      .node-on { stroke: #3a4a42; fill: var(--d4); }
+      .node-on, .tn { stroke: #3a4a42; fill: var(--d4); }
       .token { opacity: 0; }
       .incident { display: none; }
       .captions span { opacity: 0; position: absolute; }
@@ -368,9 +399,10 @@
 </head>
 <body>
   <main class="wrap">
+    <p class="kicker">Planning only</p>
     <h1>Bot company plan</h1>
     <p class="goal">An autonomous company run by bots, plus you. First client: La Pana.</p>
-    <p class="lede">You decide at the start. The company learns to run apps, incidents, security and every other area without you as the blocker. Planning only: nothing has been created.</p>
+    <p class="lede">You decide at the start. The company learns to run apps, incidents, security and every other area without you as the blocker. Nothing has been created yet.</p>
 
     <section>
       <h2>How work moves</h2>
@@ -412,7 +444,7 @@
     <section>
       <h2>The team, by scope</h2>
       <div class="roles">
-        <div class="role"><div><strong>Chief of staff</strong><span> — priorities, digest, decision queue</span></div><div class="from">from Eddie</div></div>
+        <div class="role"><div><strong>Chief of staff</strong><span> — priorities, digest, queue</span></div><div class="from">from Eddie</div></div>
         <div class="role"><div><strong>Product</strong><span> — specs, prototypes, UX</span></div><div class="from">from Muse</div></div>
         <div class="role"><div><strong>Platform</strong><span> — CI, infra, ship, monitoring</span></div><div class="from">from Eddie</div></div>
         <div class="role"><div><strong>QA / Governance</strong><span> — tests, review, audit</span></div><div class="from">from Sentinel</div></div>
@@ -459,6 +491,56 @@
     </section>
 
     <section>
+      <h2>Telemetry</h2>
+      <div class="panel dark">
+        <div class="panel-body">
+          <svg viewBox="0 0 340 370" role="img" aria-label="A bot action becomes a ledger event. Events feed a dashboard and tripwires, which can demote an action, trip a kill switch, or go into the weekly audit.">
+            <path class="track" d="M170 28 V100"/>
+            <path class="track" d="M170 100 H85 V206"/>
+            <path class="track" d="M170 100 H255 V206"/>
+            <path class="track" d="M85 226 V286"/>
+            <path class="track" d="M255 226 V248"/>
+            <path class="track" d="M255 288 V308"/>
+            <rect class="node tn tn1" x="90" y="8" width="160" height="40"/>
+            <text class="label" x="170" y="33" text-anchor="middle">Bot action</text>
+            <rect class="node tn tn2" x="90" y="80" width="160" height="40"/>
+            <text class="label" x="170" y="99" text-anchor="middle">Ledger event</text>
+            <text class="sub" x="170" y="113" text-anchor="middle">one JSONL line, with a trace id</text>
+            <rect class="node tn tn3" x="16" y="186" width="138" height="40"/>
+            <text class="label" x="85" y="211" text-anchor="middle">Dashboard</text>
+            <rect class="node tn tn4" x="186" y="186" width="138" height="40"/>
+            <text class="label" x="255" y="211" text-anchor="middle">Tripwires</text>
+            <rect class="node tn tn6" x="16" y="286" width="138" height="40"/>
+            <text class="label" x="85" y="311" text-anchor="middle">Weekly audit</text>
+            <rect class="node tn tn5" x="186" y="248" width="138" height="36"/>
+            <text class="label" x="255" y="271" text-anchor="middle">Demote</text>
+            <rect class="node tn tn5" x="186" y="308" width="138" height="36"/>
+            <text class="label" x="255" y="331" text-anchor="middle">Kill switch</text>
+            <circle class="token tel-token" r="5" cx="0" cy="0"/>
+          </svg>
+          <p class="captions tel-captions">
+            <span>Every bot action is recorded.</span>
+            <span>It becomes one append-only ledger event, tied to a trace id.</span>
+            <span>The dashboard shows spend, errors, cycle time and how often you had to step in.</span>
+            <span>Tripwires watch budgets, failures and KPI thresholds.</span>
+            <span>A tripwire can demote an action class, or trip the kill switch.</span>
+            <span>The weekly audit reads the ledger, not scattered log files.</span>
+            <span class="rest">Bot actions become ledger events. Those feed a dashboard and tripwires, which can demote an action, trip the kill switch, or go into the weekly audit. Proposed, not built.</span>
+          </p>
+          <div class="metrics">
+            <div class="metric">Spend per bot and day</div>
+            <div class="metric">Errors and rollbacks</div>
+            <div class="metric">PR cycle time</div>
+            <div class="metric">Eval pass rate</div>
+            <div class="metric">Incidents and recovery</div>
+            <div class="metric">How often you step in</div>
+          </div>
+          <p class="note">Inputs are stored as links, never as secrets or tenant data. No business figures. Proposed: start with a JSONL file for merges, CI, security checks and foreman check-ins. No new vendor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Guardrails</h2>
       <div class="legend">
         <span class="chip have">Have</span>
@@ -481,7 +563,7 @@
         <div class="chips">
           <span class="chip missing">Spend caps</span>
           <span class="chip missing">Kill switch</span>
-          <span class="chip missing">Company audit log</span>
+          <span class="chip missing">Action ledger</span>
           <span class="chip missing">Evals before promote</span>
           <span class="chip missing">KPI tripwires</span>
           <span class="chip missing">Per-bot identities</span>
@@ -522,7 +604,7 @@
             <span>A drift check diffs the repo against live bot config.</span>
             <span class="rest">Weekly audit opens a pull request; review, tag, compare or roll back, then check for drift. The repo has not been created.</span>
           </p>
-          <p class="note">Locked in: a separate company-os repo. It has not been created yet.</p>
+          <p class="note">Locked in: a separate company-os repo. It has not been created yet. Schema and dashboards for telemetry would live there too.</p>
         </div>
       </div>
     </section>
@@ -543,12 +625,18 @@
             <li>Bots earn autonomy step by step, with a human-only list</li>
           </ul>
         </div>
+        <div class="card proposed">
+          <h3>Proposed</h3>
+          <ul>
+            <li>An append-only action ledger, with metrics and tripwires, starting as a JSONL file we own</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section>
       <h2>Next</h2>
-      <p class="next">Planning only. No repo, account or routine has been created, and nothing has been spent. Paid accounts and the company-os repo wait for your go-ahead. A second person comes later, before real customer data.</p>
+      <p class="next">Planning only. No repo, account, ledger or routine has been created, and nothing has been spent. Paid accounts, the company-os repo and any telemetry store wait for your go-ahead. A second person comes later, before real customer data.</p>
     </section>
     <footer>Summary of the plan as of 3 Dec 2026, America/Tegucigalpa.</footer>
   </main>
