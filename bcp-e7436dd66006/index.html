@@ -626,7 +626,7 @@
         <div class="role"><div><strong>Platform</strong><span>SRE plus DevOps: uptime, incidents, monitoring, deploys, security, and merges. Does not write product features.</span></div><div class="from">inspired by today’s Eddie</div></div>
         <div class="role"><div><strong>QA / Governance</strong><span>QA tests every change. Governance is the rules referee: permissions, budgets, the weekly audit, and bot lifecycle. Does not write app code or approve changes to its own role.</span></div><div class="from">inspired by today’s Sentinel</div></div>
         <div class="role"><div><strong>Developer</strong><span>Builds what Product specs, using Claude Code. Does not decide what to build, or merge its own work.</span></div><div class="from">inspired by today’s Pixel and Kernel</div></div>
-        <div class="role"><div><strong>Client liaison</strong><span>One bot per client. Talks with that client on WhatsApp about bugs, features, questions and ideas only. Sees a short brief, nothing else. Does not have repo access, secrets, Doppler, the git-crypt key, or other bots’ chats, and never discusses our pricing, confidential items, or internal talks.</span></div><div class="from">new, sealed</div></div>
+        <div class="role"><div><strong>Client liaison</strong><span>One bot per client. Talks only with allowlisted WhatsApp numbers, about bugs, features, questions and ideas. Sees a short brief, nothing else. Does not have repo access, secrets, Doppler, the git-crypt key, or other bots’ chats. Unknown numbers get a fixed refusal. Emergencies and threats get a scripted reply, never an improvised one.</span></div><div class="from">new, sealed</div></div>
         <div class="role later"><div><strong>Payments</strong><span>Money and invoices. Starts as a playbook the Chief of staff follows, and becomes a bot only when the audit shows enough work and you say yes.</span></div><div class="from">later</div></div>
         <div class="role later"><div><strong>Growth</strong><span>Marketing and getting clients. Same path: a Chief of staff playbook until a split, with your yes. Client talk sits with the Client liaison, not here.</span></div><div class="from">later</div></div>
       </div>
@@ -637,11 +637,11 @@
       <h2>How clients talk to us</h2>
       <div class="panel dark">
         <div class="panel-body">
-          <svg viewBox="0 0 340 340" role="img" aria-label="A client message arrives on WhatsApp as untrusted input. The sealed Client liaison, which sees only a short brief, turns it into a ticket for Product. Product writes a cleared answer. An outgoing filter checks the reply, then it is sent or held for review.">
+          <svg viewBox="0 0 340 340" role="img" aria-label="A WhatsApp message is checked against that client’s allowlist. If it is a registered number, the sealed Client liaison, which sees only a short brief, turns it into a ticket for Product. Product writes a cleared answer. An outgoing filter checks the reply, then it is sent or held for review. Unknown numbers get a fixed refusal. Threats get a scripted reply.">
             <path class="track" d="M170 28 V300"/>
             <rect class="node node-on n1" x="80" y="8" width="180" height="40"/>
             <text class="label" x="170" y="27" text-anchor="middle">Client</text>
-            <text class="sub" x="170" y="41" text-anchor="middle">WhatsApp, untrusted</text>
+            <text class="sub" x="170" y="41" text-anchor="middle">allowlisted WhatsApp</text>
             <rect class="node node-on n2" x="80" y="70" width="180" height="40"/>
             <text class="label" x="170" y="89" text-anchor="middle">Client liaison</text>
             <text class="sub" x="170" y="103" text-anchor="middle">sealed, brief only</text>
@@ -657,15 +657,17 @@
             <circle class="token desk-token" r="5" cx="0" cy="0"/>
           </svg>
           <p class="captions desk-captions">
-            <span>A client message arrives on WhatsApp. It is treated as untrusted.</span>
+            <span>Only a registered number is treated as a request. Anyone else gets a fixed reply and a log entry.</span>
             <span>The sealed liaison sees only that client’s short brief. No repo, secrets, or other chats.</span>
             <span>The request becomes a ticket for Product. Product never talks to the client.</span>
             <span>Product writes a plain answer that is cleared to send.</span>
             <span>A filter checks the reply for secrets, prices, other clients’ names and internal URLs.</span>
             <span>It is sent, or held for review. QA spot-checks the log weekly. A kill switch can pause the channel.</span>
-            <span class="rest">WhatsApp in, ticket to Product, cleared answer out through a filter. Held if anything is flagged. Everything is logged.</span>
+            <span class="rest">Allowlisted WhatsApp in, ticket to Product, cleared answer out through a filter. Unknown numbers and threats get a fixed reply. Everything is logged.</span>
           </p>
           <p class="note">Product writes the brief (open tickets, release notes, product FAQs) and checks it before the liaison can see it. Setup still starts once you are back in Amsterdam, and any cost needs your go-ahead.</p>
+          <p class="note">Each liaison answers only the WhatsApp numbers registered for its client. Any other number gets one fixed reply — “This line is for registered contacts only” — and is logged, never treated as a request. Adding or removing a number is human-only: you, or with the client’s confirmation, never from a chat request. A stolen phone or cloned SIM can still get through, so the sealed design and the outgoing filter still apply.</p>
+          <p class="note">Credential requests, threats, coercion or “I’m in danger” messages get a fixed scripted reply. The bot never improvises or bargains. It refuses to share login details, points the person to 112 if the danger might be real, and flags the message to you at once as an incident. Account or login changes are human-only and never happen from chat.</p>
         </div>
       </div>
     </section>
@@ -952,6 +954,8 @@
             <li>The live roster is six, including a sealed Client liaison (one per client). Product turns tickets into specs and never talks to clients</li>
             <li>The Client liaison may discuss only product matters: bugs, new features, questions and ideas — not our platform pricing, company-confidential items, or sensitive internal discussions. It has no repo access, secrets, Doppler, git-crypt key, or other bots’ chats, and sees only a short brief Product writes and checks</li>
             <li>The client channel is WhatsApp via the Grok Bot WhatsApp Business connector, two-way: a Meta webhook wakes a Client liaison routine for inbound messages and replies. An outgoing filter holds flagged replies. Email is the fallback. Setup starts once you are back in Amsterdam (dedicated number, Meta business verification, webhook). Every message is logged, QA spot-checks the log weekly, and a kill switch can pause the channel. Any cost needs your go-ahead</li>
+            <li>Each liaison answers only the WhatsApp numbers registered for its client. Any other number gets a fixed reply (“This line is for registered contacts only”) and is logged, never treated as a request. Adding or removing a number is human-only, never from a chat request. A stolen phone or cloned SIM can still get through, so the sealed design and the outgoing filter still apply</li>
+            <li>Credential requests, threats, coercion or “I’m in danger” messages get a fixed scripted reply. The bot never improvises or bargains. It refuses to share login details, points the person to 112 if the danger might be real, and flags the message to you at once as an incident. Account or login changes are human-only and never happen from chat</li>
             <li>Shared knowledge lives in company-os as rules, decisions, facts and procedures, with one owner per topic, a fixed reading order, and a weekly QA/Gov memory audit. Built-in bot memory holds working notes only</li>
             <li>Client files are encrypted with git-crypt. The key is in Doppler, held only by Platform and the internal bots that need it, never the liaison. Payments data and personal contacts stay out of the repo</li>
             <li>GitHub branch protection must enforce that only Platform merges, because bots on one account share one computer</li>
