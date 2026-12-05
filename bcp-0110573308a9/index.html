@@ -24,7 +24,6 @@ img{display:block;width:100%;height:auto;border:2px solid var(--chalk)}
 .page{background:#fff;color:var(--ink);padding:36px 0 72px;padding-bottom:max(72px,env(safe-area-inset-bottom))}
 section{margin:0 0 52px}
 .num{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.06em;padding:4px 8px;margin-bottom:10px}
-.num.opt{background:var(--steel)}
 h2{font-size:clamp(1.55rem,6.5vw,2rem);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:0 0 12px}
 .def{font-size:1.0625rem;font-weight:560;letter-spacing:-.02em;margin:0 0 14px}
 .page img{border-color:var(--ink);margin-bottom:14px}
@@ -32,21 +31,59 @@ h2{font-size:clamp(1.55rem,6.5vw,2rem);font-weight:800;letter-spacing:-.04em;lin
 ul{margin:0;padding:0;list-style:none}
 li{padding:9px 0 9px 22px;border-top:1px solid #dfe5e1;position:relative;font-size:.9375rem}
 li:last-child{border-bottom:1px solid #dfe5e1}
+.box>ul>li:first-child,.box>ul.q>li:first-child{border-top:0}
 li:before{content:"";position:absolute;left:0;top:16px;width:10px;height:10px;background:var(--a)}
 li b{font-weight:760}
 .tag{display:inline-block;font-size:.6875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;margin-right:6px;border:2px solid var(--ink)}
 .tag.o{background:var(--a);border-color:var(--a);color:#fff}
 .tag.g{border-color:var(--steel);color:#555}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .box{border:2px solid var(--ink);padding:16px 14px 6px;margin-bottom:16px}
 .box.dark{background:var(--d4);color:var(--chalk);border-color:var(--d4)}
 .box.dark li{border-color:#2c3a33;color:#dfe9e2}
 .box.dark li:before{background:var(--a)}
 .box h3{margin:0 0 6px;font-size:1.125rem;letter-spacing:-.02em}
-.note{font-size:.8125rem;color:#555;margin:8px 0 0}
+.note{font-size:.8125rem;color:#555;margin:8px 0 14px}
 .prop{font-size:.6875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--a);margin-left:6px}
 ul.q{counter-reset:q}
 .q li:before{content:counter(q);counter-increment:q;background:none;color:var(--a);font-weight:800;width:auto;height:auto;top:9px}
 .q li{padding-left:26px}
+.names{margin:10px 0 8px;padding:0;list-style:none;border-top:1px solid #dfe5e1}
+.names li{padding:8px 0;border-top:0;border-bottom:1px solid #dfe5e1;font-size:.9375rem}
+.names li:before{display:none}
+.names li:last-child{border-bottom:1px solid #dfe5e1}
+.names b{font-weight:760}
+.names .why{color:#555;font-weight:400}
+
+/* Interactive card demo */
+.demo{background:var(--d4);color:var(--chalk);border:2px solid var(--ink);border-radius:18px;padding:16px 16px 18px;max-width:22rem;margin:0 auto 8px}
+.demo .waiting{display:block;width:max-content;margin:0 auto 14px;background:transparent;border:2px solid var(--a);color:var(--a);font-size:.6875rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 10px}
+.demo .pill{display:inline-block;background:var(--a);color:#fff;font-size:.6875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;margin:0 0 10px}
+.demo h3{font-size:1.25rem;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:0 0 12px;color:#fff}
+.demo .meta{font-size:.9375rem;color:#c9d6cd;margin:0 0 6px}
+.demo .ignore{font-size:.875rem;color:#c9d6cd;margin:0 0 10px}
+.demo details{margin:0 0 14px}
+.demo summary{color:var(--a);font-weight:700;cursor:pointer;list-style:none;font-size:.9375rem}
+.demo summary::-webkit-details-marker{display:none}
+.demo summary::before{content:"▸ ";}
+.demo details[open] summary::before{content:"▾ ";}
+.demo .more{font-size:.875rem;color:#c9d6cd;margin:8px 0 0;line-height:1.4}
+.demo .btn{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:1rem;letter-spacing:-.02em;padding:12px 10px;margin:0 0 8px;border-radius:10px;background:transparent;color:#fff;cursor:default}
+.demo .btn.primary{border:2px solid var(--a);color:var(--a)}
+.demo .btn.ghost{border:2px solid #c9d6cd}
+.demo .btn:last-child{margin-bottom:0}
+
+/* Audit log mock */
+.log{border:2px solid var(--ink);background:var(--d4);color:var(--chalk);margin:0 0 14px}
+.log-head{font-size:.6875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--a);color:#fff;padding:8px 12px}
+.log-row{padding:12px;border-top:1px solid #2c3a33}
+.log-row:first-of-type{border-top:0}
+.log-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:.75rem;letter-spacing:.02em;color:#8b948f;margin:0 0 4px}
+.log-meta time{font-variant-numeric:tabular-nums;color:#c9d6cd}
+.log-meta b{color:#fff;font-weight:760}
+.log-meta .ok{color:#9be7a8;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.log-row p{margin:0;font-size:.9375rem;color:var(--chalk)}
+.log-row .link{font-size:.75rem;color:#8b948f;margin-top:4px}
 footer{background:var(--d4);color:#8b948f;font-size:.75rem;padding:24px var(--gutter) max(32px,env(safe-area-inset-bottom));text-align:center}
 </style>
 </head>
@@ -65,9 +102,10 @@ footer{background:var(--d4);color:#8b948f;font-size:.75rem;padding:24px var(--gu
 <h2>What I assumed</h2>
 <p class="def">Say so if any of these is wrong.</p>
 <div class="box"><ul>
-<li>It is a pilot on the new, unnamed org bots. The dev team stays as it is.</li>
+<li>It is a pilot on the new, still-unnamed org bots. The dev team stays as it is.</li>
 <li>You read it on your phone, and it has one card queue.</li>
 <li>The chief of staff bot owns the daily nudge and the limit warnings.</li>
+<li>The audit log and the contact list ship on day one, with the queue.</li>
 <li>Tech choices on this page are <b>proposals</b>, not decisions.</li>
 <li>All numbers shown are labeled examples. No real figures, client names or secrets.</li>
 </ul></div>
@@ -88,37 +126,93 @@ footer{background:var(--d4);color:#8b948f;font-size:.75rem;padding:24px var(--gu
 <section>
 <span class="num">2</span>
 <h2>The card</h2>
-<p class="def">One card = one thing to decide, readable in ten seconds.</p>
-<img class="phone" src="card.jpg" alt="Mock of a queue card on a phone: decision tag, 2 minutes, what happens if ignored, tap buttons" width="768" height="1024" loading="lazy">
+<p class="def">One card = one thing to decide, readable in ten seconds. Open Read more when you need the nuance.</p>
+<img class="phone" src="card.jpg" alt="Mock of a queue card on a phone, with Read more expanded under the one-sentence summary" width="768" height="1024" loading="lazy">
+<p class="note">Try it below. Tap Read more, then tap it again to close. The buttons are a mock.</p>
+<div class="demo" aria-label="Interactive example of a queue card">
+<span class="waiting">3 waiting</span>
+<span class="pill">Decision</span>
+<h3>Pick a name for the new client invoice template</h3>
+<p class="meta">2 min</p>
+<p class="ignore">If ignored: expires in 3 days, we use option A.</p>
+<details>
+<summary>Read more</summary>
+<p class="more">Option A keeps the current layout. Option B is shorter for phone invoices. This is example copy only, to show how a nuanced take would sit under the one sentence.</p>
+</details>
+<button type="button" class="btn primary">Option A</button>
+<button type="button" class="btn ghost">Option B</button>
+<button type="button" class="btn ghost">Later</button>
+</div>
 <div class="box dark"><ul>
 <li><b>What's needed</b>, in one plain sentence.</li>
-<li><b>Type:</b> <span class="tag o">Decision</span><span class="tag">Hands-on chore</span><span class="tag g">Taste call</span></li>
+<li><b>Read more</b>, for the cases that need a longer take.</li>
+<li><b>Type</b><div class="tags"><span class="tag o">Decision</span><span class="tag">Hands-on chore</span><span class="tag g">Taste call</span></div></li>
 <li><b>Minutes it takes you</b>, so you can pick the right moment.</li>
 <li><b>If you ignore it:</b> what happens, in plain words.</li>
 <li><b>One-tap answers</b>, no typing needed.</li>
 <li><b>Expiry:</b> stale cards die by themselves.</li>
 </ul></div>
-<p class="note">The card in the picture is a mock with an example topic.</p>
 </section>
 
 <section>
 <span class="num">3</span>
-<h2>Telemetry</h2>
-<p class="def">A meter per bot: what it spends and how many outsiders it contacts, against limits you set.</p>
-<img src="telemetry.jpg" alt="Four bot meters against a limit line; the chief of staff says nearing limit" width="1024" height="768" loading="lazy">
+<h2>Telemetry and the audit log</h2>
+<p class="def">Every bot action is written once, and never edited. Meters count spend and outside contacts, but they do not block anyone yet.</p>
+<img src="telemetry.jpg" alt="Four meters labelled Chief, Liaison, Dev and QA against a limit line, marked Shadow mode: count, do not block" width="1024" height="768" loading="lazy">
 <ul>
-<li>You set the limits in advance. Example: <b>"20 outside messages a day"</b> (label only, not a real limit).</li>
-<li>The chief of staff <b>warns you when a bot nears a limit</b>.</li>
-<li>This <b>replaces separate rate-limit rules</b>.</li>
+<li><b>Shadow mode first:</b> we count and show, and we do not block. Real limits come after a few weeks of data.</li>
+<li>The chief of staff <b>warns you when a count runs high</b>, still without blocking.</li>
+<li>Example only, not a real cap: a label like <b>"20 outside messages a day"</b>.</li>
+</ul>
+<p class="def" style="margin-top:22px">You troubleshoot by filtering this log. Every row is one action.</p>
+<div class="log" aria-label="Example audit log, labeled examples only">
+<div class="log-head">Example log · append-only · labeled examples only</div>
+<div class="log-row">
+<div class="log-meta"><time>09:14</time> <b>Chief</b> <span class="ok">ok</span></div>
+<p>Posted a card: “Pick a name for the invoice template.”</p>
+<div class="link">card #12 · example</div>
+</div>
+<div class="log-row">
+<div class="log-meta"><time>09:16</time> <b>Liaison</b> <span class="ok">ok</span></div>
+<p>Emailed Accountant (example).</p>
+<div class="link">card #12 · example</div>
+</div>
+<div class="log-row">
+<div class="log-meta"><time>09:18</time> <b>Dev</b> <span class="ok">ok</span></div>
+<p>Recorded spend (example units).</p>
+<div class="link">task #4 · example</div>
+</div>
+<div class="log-row">
+<div class="log-meta"><time>09:21</time> <b>QA</b> <span class="ok">ok</span></div>
+<p>Ran checks on the invoice template change.</p>
+<div class="link">task #4 · example</div>
+</div>
+</div>
+<ul>
+<li>One entry has the <b>bot, the action, the target, the result, the linked card or task, and the time</b>.</li>
+<li><b>Append-only.</b> A bot cannot edit or erase its own history.</li>
 </ul>
 </section>
 
 <section>
 <span class="num">4</span>
+<h2>The contact list</h2>
+<p class="def">Who the bots may contact, and a view of who they did contact. This ships on day one.</p>
+<img src="allowlist.jpg" alt="An allowlist panel with a shield and example roles: Accountant, Lawyer, Client A, Host" width="1024" height="768" loading="lazy">
+<ul>
+<li>The list is the <b>allowlist</b>: only these people may be contacted.</li>
+<li>The audit log shows <b>actual contacts against that list</b>.</li>
+<li>Names on the picture are labeled examples, not real contacts.</li>
+</ul>
+</section>
+
+<section>
+<span class="num">5</span>
 <h2>Monthly prune</h2>
 <p class="def">Once a month, old rules, decisions and memory are archived. Nothing is deleted.</p>
 <img src="prune.jpg" alt="Old rules slide into an archive drawer; a fixed rack of rule slots has one swap" width="1024" height="768" loading="lazy">
 <ul>
+<li>Bots <b>keep writing memory as they work</b>. The prune is only a monthly cleanup of what has gone stale.</li>
 <li><b>Archive, don't delete.</b> You can always get a rule back.</li>
 <li><b>Rule budget:</b> the rulebook has a fixed size, so a new rule must replace an old one.</li>
 <li>You approve the whole prune on <b>one card</b>.</li>
@@ -126,50 +220,50 @@ footer{background:var(--d4);color:#8b948f;font-size:.75rem;padding:24px var(--gu
 </section>
 
 <section>
-<span class="num opt">5 · Optional</span>
+<span class="num">6</span>
 <h2>Handoff notes</h2>
 <p class="def">A shift-change note per role, so a fresh session doesn't start blank.</p>
 <img src="handoff.jpg" alt="A day-shift robot hands a note to a night-shift robot" width="1024" height="768" loading="lazy">
 <ul>
 <li>Three lines: <b>what I was doing, what's left, traps I hit.</b></li>
 <li>The next session <b>reads it first</b>. This saves time and repeated mistakes.</li>
-<li>Low priority. Skip it if it doesn't click.</li>
-</ul>
-</section>
-
-<section>
-<span class="num opt">6 · Later</span>
-<h2>Later ideas</h2>
-<p class="def">Kept small on purpose. Not part of the first version.</p>
-<img src="later.jpg" alt="Two icons: an audit log scroll and a contact allowlist shield" width="1024" height="768" loading="lazy">
-<ul>
-<li><b>Audit log:</b> a readable list of what each bot did.</li>
-<li><b>Contact allowlist view:</b> who the bots may contact, and who they did.</li>
+<li>In scope from day one.</li>
 </ul>
 </section>
 
 <section>
 <span class="num">7</span>
 <h2>How it fits together<span class="prop">Proposal</span></h2>
-<p class="def">Bots write cards and numbers through a small API. You read them on your phone.</p>
-<img src="fit.jpg" alt="Bots send cards and telemetry to an API with a database; the phone shows the cards" width="1024" height="768" loading="lazy">
+<p class="def">Bots write cards and numbers through a small API. You read them on your phone. When you answer, an event wakes the bot that asked.</p>
+<img src="fit.jpg" alt="Bots send cards and telemetry to an API; the phone shows the cards; an event arrow goes back to wake the bot" width="1024" height="768" loading="lazy">
 <ul>
 <li><b>API:</b> a small service that bots call to post a card or a number.</li>
-<li><b>Database:</b> stores cards, answers and meters.</li>
-<li><b>Phone view:</b> the card list and the meters.</li>
+<li><b>Database:</b> stores cards, answers, meters and the audit log.</li>
+<li><b>Phone view:</b> the card list, the meters, the log and the contact list.</li>
+<li><b>Push event:</b> when you answer a card, the platform sends a webhook that wakes the bot that asked. Bots do not poll.</li>
 </ul>
-<p class="note">Everything here is a proposal. No tools, subscriptions or hosting are chosen yet.</p>
+<p class="note">Everything here is a proposal. No tools, subscriptions or hosting are chosen yet. The push event is for the bots. Phone notifications for you are still an open question below.</p>
 </section>
 
 <section>
 <h2>Open questions</h2>
 <p class="def">I'll ask each once and wait.</p>
-<div class="box"><ul class="q">
-<li><b>Name of the org?</b> The page uses "new Ritje org bots" until you pick one.</li>
+<div class="box">
+<ul class="q">
+<li><b>Name still open.</b> Candidates so far:
+<ul class="names">
+<li><b>Werkplaats</b> <span class="why">— “workshop”</span></li>
+<li><b>Kantoor</b> <span class="why">— “office”</span></li>
+<li><b>Bureau Ritje</b></li>
+<li><b>Switchboard</b> <span class="why">— a name for the platform</span></li>
+<li><b>Lantern</b></li>
+</ul>
+A split could work too: the company as Werkplaats, the platform as Switchboard.</li>
 <li><b>Who builds it?</b> Which bot or team does the work.</li>
 <li><b>Where is it hosted?</b> DigitalOcean is the default for new sites. Is that fine here?</li>
-<li><b>Web only, or also push notifications?</b> Web only is simpler. Push is easier to notice.</li>
-</ul></div>
+<li><b>For you, web only, or also phone push notifications?</b> Web only is simpler. Push is easier to notice. (This is separate from the bot webhook above.)</li>
+</ul>
+</div>
 </section>
 
 </div></main>
