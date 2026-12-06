@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>8T8 and Swarm: the lean starting stack</title>
+<style>
+@font-face{font-family:"Martian Grotesk";src:url("../fonts/MartianGrotesk[wdth,wght].woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+:root{--ink:#111412;--white:#fff;--chalk:#eef2ef;--steel:#8b948f;--a:#ff4d2e;--d3:#1c2a23;--d4:#0a0f0c;--gutter:20px;
+--sans:"Martian Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--d4);color:var(--chalk)}
+body{font-family:var(--sans);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+.wrap{width:min(100%,40rem);margin:0 auto;padding:0 var(--gutter)}
+.hero{padding:max(24px,env(safe-area-inset-top)) 0 32px}
+.kicker{display:inline-block;background:var(--a);color:#fff;font-size:.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;margin:0 0 16px}
+h1{font-size:clamp(2.6rem,13vw,4rem);font-weight:860;letter-spacing:-.05em;line-height:.86;margin:0 0 16px;color:#fff}
+h1 em{font-style:normal;color:var(--a)}
+.goal{font-size:1.25rem;font-weight:560;letter-spacing:-.03em;line-height:1.22;margin:16px 0 8px;color:#fff}
+.lede{color:#c9d6cd;font-size:.9375rem;margin:0}
+img{display:block;width:100%;height:auto;border:2px solid var(--chalk)}
+.hero img{margin-top:20px}
+.page{background:#fff;color:var(--ink);padding:36px 0 72px;padding-bottom:max(72px,env(safe-area-inset-bottom))}
+section{margin:0 0 52px}
+.num{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.06em;padding:4px 8px;margin-bottom:10px}
+h2{font-size:clamp(1.55rem,6.5vw,2rem);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:0 0 12px}
+.def{font-size:1.0625rem;font-weight:560;letter-spacing:-.02em;margin:0 0 14px}
+.page img{border-color:var(--ink);margin-bottom:14px}
+ul{margin:0;padding:0;list-style:none}
+li{padding:9px 0 9px 22px;border-top:1px solid #dfe5e1;position:relative;font-size:.9375rem}
+li:last-child{border-bottom:1px solid #dfe5e1}
+li:before{content:"";position:absolute;left:0;top:16px;width:10px;height:10px;background:var(--a)}
+li b{font-weight:760}
+.tag{display:inline-block;font-size:.6875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;margin-right:6px;border:2px solid var(--ink)}
+.tag.o{background:var(--a);border-color:var(--a);color:#fff}
+.note{font-size:.8125rem;color:#555;margin:8px 0 14px}
+.rec{border:2px solid var(--ink);padding:14px 14px 12px;margin:0 0 16px;background:#fff8f6}
+.rec b{display:block;font-size:.6875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:0 0 14px}
+th,td{border:2px solid var(--ink);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:800;letter-spacing:-.02em}
+td strong{font-weight:800}
+.foot{font-size:.8125rem;color:#555;margin:24px 0 0}
+.foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<span class="kicker">Cost estimate · 5 Dec 2026</span>
+<h1>The lean <em>starting</em> stack</h1>
+<p class="goal">Cheapest first. Pay for a tool only when something we already have cannot do the job.</p>
+<p class="lede">Public list prices, ex-tax, checked 5 Dec 2026. Euros use the ECB rate of 4 Dec 2026 (€1 = US$1.0801). Nothing below is bought until Luis says yes. Full sources are in the research note.</p>
+<img src="hero.jpg" alt="A nearly empty workbench with just three chalk-drawn tools" width="1152" height="864">
+</div>
+</header>
+<main class="page">
+<div class="wrap">
+
+<section id="phases">
+<span class="num">1</span>
+<h2>Three phases, not the whole shop</h2>
+<p class="def">Start with two subscriptions. Add a small server when something has to stay up. Raise a plan only after a real limit is hit.</p>
+<img src="phases.jpg" alt="Three chalk-drawn stone steps, with an orange mark on the first, smallest step" width="1152" height="864" loading="lazy">
+<table>
+<thead>
+<tr><th>Phase</th><th>Monthly, ex-tax</th><th>One-line recommendation</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 · now</strong></td>
+<td><strong>US$80 / €74</strong></td>
+<td>Claude Team Standard (2 seats) and Grok Bot Premium. No droplet yet. Buy the domain only after the name check, as a separate two-year payment.</td>
+</tr>
+<tr>
+<td><strong>0 · if limits bite</strong></td>
+<td><strong>US$180 / €167</strong></td>
+<td>Upgrade only the working Claude seat to Premium. Still no extra vendors.</td>
+</tr>
+<tr>
+<td><strong>1 · first client</strong></td>
+<td><strong>US$87 / €81</strong> or <strong>US$94 / €87</strong> with the domain spread over 24 months</td>
+<td>Add a 1&nbsp;GiB droplet with weekly backups. Run the client bot on Haiku 5.5, paid from Team API credits.</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>No automatic step-up</td>
+<td>Raise a plan or a droplet only after a cap is actually hit.</td>
+</tr>
+</tbody>
+</table>
+<p class="note">The heavy-Claude Phase 1 total is US$187 / €173, or US$194 / €179 with the domain amortized. Dutch VAT (21%) may be added at checkout. These are vendor list prices, not company figures.</p>
+</section>
+
+<section id="claude">
+<span class="num">2</span>
+<h2>Claude: Team, not a consumer plan</h2>
+<p class="def">Pro, Max and Ultra are individual consumer plans. For company work from the Netherlands, use Team.</p>
+<img src="claude.jpg" alt="A compact toolbox with an orange latch beside a much larger unused crate" width="1152" height="864" loading="lazy">
+<div class="rec"><b>Recommend</b> Start with Team Standard, two seats, billed monthly — US$50 / €46. Claude Code is included. If limits bite, upgrade the working seat to Premium (then US$150 / €139).</div>
+<ul>
+<li><b>Pro</b> US$20 / €19 a month, 1× usage, Claude Code included. Consumer terms.</li>
+<li><b>Max</b> (old “Max 5x”) US$100 / €93, 5× Pro, plus US$100 of API credits. Consumer terms.</li>
+<li><b>Ultra</b> (old “Max 20x”) US$200 / €185, 10× Pro weekly, not 20×, plus US$200 of API credits. Consumer terms.</li>
+<li><b>Team</b> needs two seats. Standard is US$25 a seat (1.25× Pro). Premium is US$125 a seat (6.25× Pro, more than Max). Commercial terms, spend controls, and pooled API credits.</li>
+</ul>
+<p class="note">The official EEA Consumer Terms say you agree not to use those consumer services for commercial or business purposes. Team and the API sit under commercial terms instead. This is not legal advice; it is the wording on the official terms.</p>
+</section>
+
+<section id="grok">
+<span class="num">3</span>
+<h2>Grok Bot: Premium is the cheapest key that fits</h2>
+<p class="def">Plus is US$8 and does not include Grok Bot. For a new Swarm account, Premium is the lowest public plan that does.</p>
+<img src="grok.jpg" alt="A chalk-drawn door with a small key in the lock, highlighted in orange" width="1152" height="864" loading="lazy">
+<div class="rec"><b>Recommend</b> Premium, monthly, US$30 / €28, on the separate Swarm account. Turn Auto Top-up off. Set a monthly additional-usage limit so extra use can actually stop.</div>
+<ul>
+<li>New customers start on The X Subscription. A cheaper legacy Cursor price for a new account is not published, so this estimate does not invent one.</li>
+<li>Bot use shares the weekly pool with other Grok products on that seat. Super (US$100) only if that pool actually runs out.</li>
+</ul>
+</section>
+
+<section id="droplet">
+<span class="num">4</span>
+<h2>A small droplet, when something must stay up</h2>
+<p class="def">The platform base — audit log, allowlist, card queue — fits on one small server. It does not need a managed database at the start.</p>
+<img src="droplet.jpg" alt="A single small chalk-drawn equipment case with one orange indicator light" width="1152" height="864" loading="lazy">
+<div class="rec"><b>Recommend</b> US$0 in Phase 0, build on the box. In Phase 1, a 1&nbsp;GiB Basic droplet with weekly backups: US$7.20 / €6.67.</div>
+<ul>
+<li>The 512&nbsp;MiB size exists at US$4, but it is tight for a typical service. Weekly backups add 20%.</li>
+<li><b>DigitalOcean cannot hard-cap an account.</b> Spend alerts only email you. Keep the account to one bundled droplet so the bill cannot wander.</li>
+</ul>
+</section>
+
+<section id="haiku">
+<span class="num">5</span>
+<h2>Client bot: Haiku 5.5 on the API</h2>
+<p class="def">A chat subscription cannot power a production bot. The API can, including with Team’s monthly API credits.</p>
+<img src="haiku.jpg" alt="A small origami bird folded from one sheet, with a single orange crease" width="1152" height="864" loading="lazy">
+<div class="rec"><b>Recommend</b> Claude Haiku 5.5 directly on the Anthropic API. Pay from included Team credits first. Leave auto-reload off. Skip OpenRouter unless you later need multi-model routing.</div>
+<ul>
+<li>Latest list price, prompts under 100k tokens: US$0.10 input and US$0.50 output per million tokens.</li>
+<li><b>Example only</b> — not a forecast: 1,000 short conversations (1,500 input + 400 output tokens each) cost about <b>US$0.35</b> on Haiku 5.5, or US$3.50 on Haiku 4.5. Team Standard already includes US$40 of API credits a month, so this example costs nothing extra.</li>
+<li>OpenRouter uses the same list prices and adds a 5.5% fee (minimum US$0.80) when you buy credits.</li>
+</ul>
+</section>
+
+<section id="domain">
+<span class="num">6</span>
+<h2>The domain is a two-year cheque</h2>
+<p class="def"><code>8t8.ai</code> is in the plan and is not bought. Registration is always for two years.</p>
+<img src="domain.jpg" alt="A blank nameplate with an orange underline beside two chalk calendar stubs" width="1152" height="864" loading="lazy">
+<div class="rec"><b>Recommend</b> When Luis says yes, and after the name check, register at Cloudflare if checkout is at or below Porkbun’s official price; otherwise at Porkbun for US$165.40 / €153.</div>
+<ul>
+<li>Porkbun’s official public price today: US$82.70 a year, so <b>US$165.40</b> at checkout.</li>
+<li>Cloudflare sells at registry cost, but does not publish a public list price. Confirm at checkout. Some aggregators listed US$80 a year (US$160 for two years).</li>
+<li>Spread over 24 months that is about US$7 a month, shown in the Phase 1 total only after the name is bought.</li>
+</ul>
+</section>
+
+<section id="caps">
+<span class="num">7</span>
+<h2>Caps stop spending. Alerts only warn.</h2>
+<p class="def">Set a hard stop on every paid service before a bot can run.</p>
+<img src="caps.jpg" alt="A chalk-drawn valve with an orange handle, closed" width="1152" height="864" loading="lazy">
+<ul>
+<li><b>Anthropic API:</b> prepaid credits, and a monthly spend limit in the Console. Requests stop when either is hit. Leave auto-reload off.</li>
+<li><b>Grok Bot:</b> a monthly additional-usage limit, Auto Top-up off. Paid extra use then pauses even if credit remains.</li>
+<li><b>Claude Team:</b> included use just stops until the window resets. Do not turn on extra usage credits until a cap is chosen.</li>
+<li><b>DigitalOcean:</b> no account-wide cap. The droplet itself will not exceed its monthly price; do not add usage-priced extras.</li>
+<li><b>OpenRouter, if ever added:</b> prepaid credits, auto top-up off, a per-key cap.</li>
+</ul>
+</section>
+
+<section id="alerts">
+<span class="num">8</span>
+<h2>Every alert goes to three inboxes</h2>
+<p class="def">The neutral 8T8 Gmail, Luis’s personal email, and Mary’s personal email. The Gmail stays the account owner.</p>
+<img src="alerts.jpg" alt="Three mail slots, each receiving a copy of the same envelope marked with an orange stripe" width="1152" height="864" loading="lazy">
+<div class="rec"><b>Recommend</b> Turn on Gmail forwarding from the neutral account on day one: keep a copy in that inbox, and use a verified forward plus a filter so both personal addresses get a copy. It is free, and it covers vendors that will only mail one owner address.</div>
+<ul>
+<li><b>DigitalOcean:</b> add both personal addresses as billing and security contacts (up to five each, free). Spend alerts still go only to owners and billers, so keep the Gmail forward for those, or make Mary a biller.</li>
+<li><b>Claude Team:</b> extra invoice emails only through Anthropic Support. Use the Gmail forward unless that is worth a support request.</li>
+<li><b>Grok Bot Premium:</b> individual plans have no spend-alert emails. The usage cap is the stop; billing mail is forwarded.</li>
+<li><b>Cloudflare or Porkbun:</b> account email is the Gmail. Porkbun also has a backup email; Cloudflare can add a Super Admin. Still use the forward.</li>
+<li><b>OpenRouter, if ever added:</b> the low-balance alert goes to one address — point it at the Gmail and forward it. Do not pay for a higher plan just for routing.</li>
+</ul>
+</section>
+
+<p class="foot">Research only, 5 Dec 2026. List prices exclude tax. The write-up with official URLs is in <a href="https://github.com/pipa/company-os/pull/2">company-os PR #2</a>. WhatsApp message fees, tax filings and invoicing are out of these totals and already covered elsewhere.</p>
+</div>
+</main>
+</body>
+</html>
